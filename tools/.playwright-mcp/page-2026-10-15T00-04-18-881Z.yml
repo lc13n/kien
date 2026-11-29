@@ -1,0 +1,33 @@
+- generic [active] [ref=f1e1]:
+  - region "Notifications alt+T"
+  - heading "Change Cover Image" [level=2]
+  - generic [ref=f1e3]:
+    - navigation [ref=f1e4]:
+      - generic [ref=f1e5]:
+        - img "logo" [ref=f1e6]
+        - generic [ref=f1e7]: Zotion
+      - button "Toggle theme" [ref=f1e19] [cursor=pointer]
+    - main [ref=f1e21]:
+      - generic [ref=f1e22]:
+        - generic [ref=f1e23]:
+          - generic [ref=f1e24]:
+            - heading "Your Ideas💡, Documents📕, & Plans Welcome to Zotion" [level=1] [ref=f1e25]:
+              - generic [ref=f1e26]:
+                - text: Your Ideas💡, Documents📕, &
+                - generic [ref=f1e27]: Plans🚀
+              - generic [ref=f1e28]:
+                - text: Welcome to
+                - generic [ref=f1e29]: Zotion
+            - heading "Zotion is the connected workspace where better, faster work happens." [level=2] [ref=f1e30]
+          - generic [ref=f1e42]:
+            - img "Idea" [ref=f1e44]
+            - img "Team" [ref=f1e46]
+        - generic [ref=f1e47]:
+          - generic [ref=f1e48]:
+            - img "logo" [ref=f1e49]
+            - generic [ref=f1e50]: Zotion
+          - link "Open project on GitHub" [ref=f1e52] [cursor=pointer]:
+            - /url: https://github.com/adityaphasu/notion-clone
+            - generic [ref=f1e53]: Github
+  - button "Open Next.js Dev Tools" [ref=f1e59] [cursor=pointer]
+  - alert [ref=f1e63]

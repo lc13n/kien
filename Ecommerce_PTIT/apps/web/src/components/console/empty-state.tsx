@@ -1,0 +1,56 @@
+import { IconAlertTriangle } from '@tabler/icons-react';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+
+/** Ô trống của danh sách: icon tròn champagne + câu ngắn */
+export function EmptyState({
+  icon: Icon,
+  title,
+  text,
+  action,
+  className,
+}: {
+  icon: React.ComponentType<{ className?: string }>;
+  title: string;
+  text?: string;
+  action?: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={cn('flex flex-col items-center px-6 py-14 text-center', className)}>
+      <span className="flex size-16 items-center justify-center rounded-full bg-champagne-50 text-navy">
+        <Icon className="size-6" />
+      </span>
+      <div className="mt-4 font-semibold text-charcoal">{title}</div>
+      {text && <p className="mt-1 max-w-sm text-sm text-muted-foreground">{text}</p>}
+      {action && <div className="mt-5">{action}</div>}
+    </div>
+  );
+}
+
+/** Lỗi tải dữ liệu: câu báo + nút thử lại */
+export function LoadError({
+  message,
+  onRetry,
+  className,
+}: {
+  message: string;
+  onRetry?: () => void;
+  className?: string;
+}) {
+  return (
+    <EmptyState
+      className={className}
+      icon={IconAlertTriangle}
+      title="Chưa tải được dữ liệu"
+      text={message}
+      action={
+        onRetry && (
+          <Button variant="outline" onClick={onRetry}>
+            Thử lại
+          </Button>
+        )
+      }
+    />
+  );
+}

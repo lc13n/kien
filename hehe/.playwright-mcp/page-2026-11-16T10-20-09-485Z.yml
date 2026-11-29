@@ -1,0 +1,126 @@
+- generic [active] [ref=f3e1]:
+  - generic [ref=f3e2]:
+    - generic [ref=f3e5]:
+      - list [ref=f3e7]:
+        - listitem [ref=f3e8]:
+          - link "ScopeWeaver ScopeWeaver" [ref=f3e9] [cursor=pointer]:
+            - /url: /function/tasks/
+            - img "ScopeWeaver" [ref=f3e10]
+            - generic [ref=f3e11]: ScopeWeaver
+      - generic [ref=f3e12]:
+        - generic [ref=f3e13]:
+          - generic [ref=f3e14]: Features
+          - list [ref=f3e16]:
+            - listitem [ref=f3e17]:
+              - link "Dashboard" [ref=f3e18] [cursor=pointer]:
+                - /url: /dashboard/
+            - listitem [ref=f3e25]:
+              - link "Chat" [ref=f3e26] [cursor=pointer]:
+                - /url: /chat/
+            - listitem [ref=f3e30]:
+              - link "Tasks" [ref=f3e31] [cursor=pointer]:
+                - /url: /function/tasks/
+            - listitem [ref=f3e37]:
+              - link "Findings" [ref=f3e38] [cursor=pointer]:
+                - /url: /function/findings/
+            - listitem [ref=f3e49]:
+              - link "Traffic" [ref=f3e50] [cursor=pointer]:
+                - /url: /function/traffic/
+            - listitem [ref=f3e54]:
+              - link "Tool executions" [ref=f3e55] [cursor=pointer]:
+                - /url: /function/commands/
+            - listitem [ref=f3e59]:
+              - link "LLM recordings" [ref=f3e60] [cursor=pointer]:
+                - /url: /function/llm-records/
+            - listitem [ref=f3e68]:
+              - link "Assets" [ref=f3e69] [cursor=pointer]:
+                - /url: /function/assets/
+            - listitem [ref=f3e76]:
+              - link "Asset sync" [ref=f3e77] [cursor=pointer]:
+                - /url: /function/sync/
+            - listitem [ref=f3e85]:
+              - link "Workspace" [ref=f3e86] [cursor=pointer]:
+                - /url: /function/workspace/
+        - generic [ref=f3e90]:
+          - generic [ref=f3e91]: System
+          - list [ref=f3e93]:
+            - listitem [ref=f3e94]:
+              - link "LLM" [ref=f3e95] [cursor=pointer]:
+                - /url: /system/llm/
+            - listitem [ref=f3e105]:
+              - link "Agent" [ref=f3e106] [cursor=pointer]:
+                - /url: /system/agents/
+            - listitem [ref=f3e111]:
+              - link "MCP" [ref=f3e112] [cursor=pointer]:
+                - /url: /system/mcp/
+            - listitem [ref=f3e116]:
+              - link "Skill" [ref=f3e117] [cursor=pointer]:
+                - /url: /system/skills/
+            - listitem [ref=f3e122]:
+              - link "Tool" [ref=f3e123] [cursor=pointer]:
+                - /url: /system/tools/
+            - listitem [ref=f3e127]:
+              - link "Notifications" [ref=f3e128] [cursor=pointer]:
+                - /url: /system/notify/
+            - listitem [ref=f3e135]:
+              - link "Interception rules" [ref=f3e136] [cursor=pointer]:
+                - /url: /system/intercept/
+            - listitem [ref=f3e140]:
+              - link "Asset blocking" [ref=f3e141] [cursor=pointer]:
+                - /url: /system/intercept/assets/
+            - listitem [ref=f3e146]:
+              - link "Approval records" [ref=f3e147] [cursor=pointer]:
+                - /url: /system/intercept/approvals/
+            - listitem [ref=f3e152]:
+              - link "Logs" [ref=f3e153] [cursor=pointer]:
+                - /url: /system/logs/
+            - listitem [ref=f3e158]:
+              - link "System settings" [ref=f3e159] [cursor=pointer]:
+                - /url: /system/settings/
+      - generic [ref=f3e164]:
+        - generic [ref=f3e166]:
+          - generic [ref=f3e171]: Language
+          - combobox "Select interface language" [ref=f3e172]:
+            - option "English" [selected]
+            - option "한국어"
+            - option "简体中文"
+            - option "繁體中文"
+            - option "日本語"
+            - option "Español"
+        - list [ref=f3e173]:
+          - listitem [ref=f3e174]:
+            - button "A ARTEX" [ref=f3e175]:
+              - generic [ref=f3e176]: A
+              - generic [ref=f3e178]: ARTEX
+    - main [ref=f3e184]:
+      - generic [ref=f3e186]:
+        - generic [ref=f3e187]:
+          - button "Toggle sidebar" [ref=f3e188]
+          - button "Search ⌘ J" [ref=f3e190]:
+            - text: Search
+            - generic [ref=f3e191]:
+              - generic [ref=f3e192]: ⌘
+              - text: J
+          - generic [ref=f3e193]:
+            - heading "Command palette" [level=2] [ref=f3e194]
+            - paragraph [ref=f3e195]: Search for a command to run…
+        - generic [ref=f3e196]:
+          - button [ref=f3e197]
+          - 'button "Current theme: Light. Click to cycle themes" [ref=f3e198]'
+          - generic [ref=f3e199]: A
+      - generic [ref=f3e202]:
+        - generic [ref=f3e203]:
+          - generic [ref=f3e204]:
+            - heading "LLM" [level=1] [ref=f3e205]
+            - paragraph [ref=f3e206]: Format, model, and rate limits shared by all Agents. Click a card to edit; the star marks the active profile.
+          - generic [ref=f3e207]:
+            - button "Rotation settings" [ref=f3e208]
+            - button "New" [ref=f3e209]
+        - generic [ref=f3e210]:
+          - tablist [ref=f3e211]:
+            - tab "Model configuration" [selected] [ref=f3e212]
+            - tab "Retries and backoff" [ref=f3e213]
+          - tabpanel "Model configuration" [ref=f3e214]:
+            - generic [ref=f3e215]: No model profiles yet. Click New at the top right to create the first one.
+  - region "Notifications alt+T"
+  - alert [ref=f3e217]

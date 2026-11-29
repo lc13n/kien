@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+shared/keys/*.pem
+__pycache__/
+.venv/
+*.pyc
+coverage/

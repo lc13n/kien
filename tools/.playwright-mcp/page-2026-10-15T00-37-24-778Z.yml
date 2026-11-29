@@ -1,0 +1,87 @@
+- generic [active] [ref=f1e1]:
+  - region "Notifications alt+T"
+  - heading "Change Cover Image" [level=2]
+  - generic [ref=f1e3]:
+    - complementary [ref=f1e4]:
+      - button "Close sidebar" [ref=f1e5] [cursor=pointer]
+      - generic [ref=f1e9]:
+        - generic [ref=f1e10]:
+          - img "logo" [ref=f1e11]
+          - generic [ref=f1e12]: Zotion
+        - button "Search Ctrl + K" [ref=f1e13] [cursor=pointer]:
+          - generic "Search" [ref=f1e18]
+          - generic: Ctrl + K
+        - button "Settings" [ref=f1e19] [cursor=pointer]:
+          - generic "Settings" [ref=f1e24]
+        - button "New page" [ref=f1e25] [cursor=pointer]:
+          - generic "New page" [ref=f1e29]
+      - generic [ref=f1e30]:
+        - generic [ref=f1e32]:
+          - generic:
+            - button
+          - generic [ref=f1e34]:
+            - generic [ref=f1e35]:
+              - paragraph [ref=f1e36]: Recently opened
+              - button "Expand page Untitled Add sub-page More actions" [ref=f1e43] [cursor=pointer]:
+                - generic [ref=f1e44]:
+                  - button "Expand page" [ref=f1e45]
+                  - generic "Untitled" [ref=f1e51]
+                - generic [ref=f1e52]:
+                  - button "Add sub-page" [ref=f1e53]
+                  - button "More actions" [ref=f1e55]
+              - button "Expand page Untitled Add sub-page More actions" [ref=f1e61] [cursor=pointer]:
+                - generic [ref=f1e62]:
+                  - button "Expand page" [ref=f1e63]
+                  - generic "Untitled" [ref=f1e69]
+                - generic [ref=f1e70]:
+                  - button "Add sub-page" [ref=f1e71]
+                  - button "More actions" [ref=f1e73]
+            - generic [ref=f1e78]:
+              - paragraph [ref=f1e79]: Notes
+              - generic [ref=f1e82]:
+                - button [ref=f1e83] [cursor=pointer]:
+                  - button "Expand page Untitled Add sub-page More actions" [ref=f1e84]:
+                    - generic [ref=f1e85]:
+                      - button "Expand page" [ref=f1e93]
+                      - generic "Untitled" [ref=f1e99]
+                    - generic [ref=f1e100]:
+                      - button "Add sub-page" [ref=f1e101]
+                      - button "More actions" [ref=f1e103]
+                - button [ref=f1e108] [cursor=pointer]:
+                  - button "Expand page Untitled Add sub-page More actions" [ref=f1e109]:
+                    - generic [ref=f1e110]:
+                      - button "Expand page" [ref=f1e118]
+                      - generic "Untitled" [ref=f1e124]
+                    - generic [ref=f1e125]:
+                      - button "Add sub-page" [ref=f1e126]
+                      - button "More actions" [ref=f1e128]
+                - status [ref=f1e133]
+          - generic:
+            - button
+        - button "Add a page" [ref=f1e134] [cursor=pointer]:
+          - generic "Add a page" [ref=f1e137]
+        - button [ref=f1e138] [cursor=pointer]:
+          - button "Trash" [ref=f1e139]:
+            - generic "Trash" [ref=f1e144]
+    - navigation [ref=f1e147]:
+      - generic [ref=f1e148]:
+        - button "Untitled" [ref=f1e150] [cursor=pointer]
+        - generic [ref=f1e152]:
+          - button "Publish" [ref=f1e153] [cursor=pointer]
+          - button "Favorite" [ref=f1e155] [cursor=pointer]
+          - button "Page actions" [ref=f1e156] [cursor=pointer]
+    - main [ref=f1e157]:
+      - generic [ref=f1e158]:
+        - heading "Command Palette" [level=2] [ref=f1e159]
+        - paragraph [ref=f1e160]: Search for a command to run...
+      - generic [ref=f1e163]:
+        - generic [ref=f1e164]:
+          - generic [ref=f1e165]:
+            - button "Add icon" [ref=f1e166] [cursor=pointer]
+            - button "Add Cover" [ref=f1e167] [cursor=pointer]
+          - textbox "Untitled" [ref=f1e168] [cursor=pointer]
+        - textbox [ref=f1e171]:
+          - generic [ref=f1e175]:
+            - paragraph [ref=f1e176]
+            - text: Enter text or type '/' for commands
+  - alert [ref=f1e177]

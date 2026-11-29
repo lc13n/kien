@@ -1,0 +1,90 @@
+- generic [active] [ref=e1]:
+  - region "Notifications alt+T":
+    - list:
+      - listitem [ref=e76]:
+        - generic [ref=e94]: New note created!
+  - heading "Change Cover Image" [level=2]
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - button "Close sidebar" [ref=e4] [cursor=pointer]
+      - generic [ref=e8]:
+        - generic [ref=e9]:
+          - img "logo" [ref=e10]
+          - generic [ref=e11]: Zotion
+        - button "Search Ctrl + K" [ref=e12] [cursor=pointer]:
+          - generic "Search" [ref=e17]
+          - generic: Ctrl + K
+        - button "Settings" [ref=e18] [cursor=pointer]:
+          - generic "Settings" [ref=e23]
+        - button "New page" [ref=e24] [cursor=pointer]:
+          - generic "New page" [ref=e28]
+      - generic [ref=e29]:
+        - generic [ref=e31]:
+          - generic:
+            - button
+          - generic [ref=e33]:
+            - generic [ref=e97]:
+              - paragraph [ref=e98]: Recently opened
+              - button "Expand page Untitled Add sub-page More actions" [ref=e105] [cursor=pointer]:
+                - generic [ref=e106]:
+                  - button "Expand page" [ref=e107]
+                  - generic "Untitled" [ref=e113]
+                - generic [ref=e114]:
+                  - button "Add sub-page" [ref=e115]
+                  - button "More actions" [ref=e117]
+              - button "Expand page Untitled Add sub-page More actions" [ref=e123] [cursor=pointer]:
+                - generic [ref=e124]:
+                  - button "Expand page" [ref=e125]
+                  - generic "Untitled" [ref=e131]
+                - generic [ref=e132]:
+                  - button "Add sub-page" [ref=e133]
+                  - button "More actions" [ref=e135]
+            - generic [ref=e46]:
+              - paragraph [ref=e47]: Notes
+              - generic [ref=e140]:
+                - button [ref=e141] [cursor=pointer]:
+                  - button "Expand page Untitled Add sub-page More actions" [ref=e142]:
+                    - generic [ref=e143]:
+                      - button "Expand page" [ref=e151]
+                      - generic "Untitled" [ref=e157]
+                    - generic [ref=e158]:
+                      - button "Add sub-page" [ref=e159]
+                      - button "More actions" [ref=e161]
+                - button [ref=e166] [cursor=pointer]:
+                  - button "Expand page Untitled Add sub-page More actions" [ref=e167]:
+                    - generic [ref=e168]:
+                      - button "Expand page" [ref=e176]
+                      - generic "Untitled" [ref=e182]
+                    - generic [ref=e183]:
+                      - button "Add sub-page" [ref=e184]
+                      - button "More actions" [ref=e186]
+                - status [ref=e191]
+          - generic:
+            - button
+        - button "Add a page" [ref=e59] [cursor=pointer]:
+          - generic "Add a page" [ref=e62]
+        - button [ref=e63] [cursor=pointer]:
+          - button "Trash" [ref=e64]:
+            - generic "Trash" [ref=e69]
+    - navigation [ref=e193]:
+      - generic [ref=e194]:
+        - button "Untitled" [ref=e196] [cursor=pointer]
+        - generic [ref=e198]:
+          - button "Publish" [ref=e199] [cursor=pointer]
+          - button "Favorite" [ref=e201] [cursor=pointer]
+          - button "Page actions" [ref=e202] [cursor=pointer]
+    - main [ref=e71]:
+      - generic [ref=e203]:
+        - heading "Command Palette" [level=2] [ref=e204]
+        - paragraph [ref=e205]: Search for a command to run...
+      - generic [ref=e208]:
+        - generic [ref=e209]:
+          - generic [ref=e210]:
+            - button "Add icon" [ref=e211] [cursor=pointer]
+            - button "Add Cover" [ref=e212] [cursor=pointer]
+          - textbox "Untitled" [ref=e213] [cursor=pointer]
+        - textbox [ref=e216]:
+          - generic [ref=e220]:
+            - paragraph [ref=e221]
+            - text: Enter text or type '/' for commands
+  - alert [ref=e222]: Untitled | Zotion

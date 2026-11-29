@@ -1,0 +1,35 @@
+- generic [active] [ref=e1]:
+  - region "Notifications alt+T"
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - button "Close sidebar" [ref=e4] [cursor=pointer]
+      - generic [ref=e8]:
+        - generic [ref=e9]:
+          - img "logo" [ref=e10]
+          - generic [ref=e11]: Zotion
+        - button "Search Ctrl + K" [ref=e12] [cursor=pointer]:
+          - generic "Search" [ref=e17]
+          - generic: Ctrl + K
+        - button "Settings" [ref=e18] [cursor=pointer]:
+          - generic "Settings" [ref=e23]
+        - button "New page" [ref=e24] [cursor=pointer]:
+          - generic "New page" [ref=e28]
+      - generic [ref=e29]:
+        - generic [ref=e31]:
+          - generic:
+            - button
+          - paragraph [ref=e47]: Notes
+          - generic:
+            - button
+        - button "Add a page" [ref=e59] [cursor=pointer]:
+          - generic "Add a page" [ref=e62]
+        - button [ref=e63] [cursor=pointer]:
+          - button "Trash" [ref=e64]:
+            - generic "Trash" [ref=e69]
+    - generic:
+      - navigation
+    - main [ref=e71]:
+      - generic [ref=e72]:
+        - img "empty" [ref=e73]
+        - heading "Welcome to Zotion" [level=2] [ref=e74]
+        - button "Create a note" [ref=e75] [cursor=pointer]

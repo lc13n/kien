@@ -1,0 +1,121 @@
+- generic [active] [ref=e1]:
+  - region "Notifications alt+T":
+    - list:
+      - listitem [ref=e214]:
+        - generic [ref=e232]: New note created!
+  - heading "Change Cover Image" [level=2]
+  - generic [ref=e3]:
+    - complementary [ref=e4]:
+      - button "Close sidebar" [ref=e5] [cursor=pointer]
+      - generic [ref=e9]:
+        - generic [ref=e10]:
+          - img "logo" [ref=e11]
+          - generic [ref=e12]: Zotion
+        - button "Search Ctrl + K" [ref=e13] [cursor=pointer]:
+          - generic "Search" [ref=e18]
+          - generic: Ctrl + K
+        - button "Settings" [ref=e19] [cursor=pointer]:
+          - generic "Settings" [ref=e24]
+        - button "New page" [ref=e25] [cursor=pointer]:
+          - generic "New page" [ref=e29]
+      - generic [ref=e30]:
+        - generic [ref=e32]:
+          - generic:
+            - button
+          - generic [ref=e34]:
+            - generic [ref=e35]:
+              - paragraph [ref=e36]: Recently opened
+              - button "Expand page Untitled Add sub-page More actions" [ref=e235] [cursor=pointer]:
+                - generic [ref=e236]:
+                  - button "Expand page" [ref=e237]
+                  - generic "Untitled" [ref=e243]
+                - generic [ref=e244]:
+                  - button "Add sub-page" [ref=e245]
+                  - button "More actions" [ref=e247]
+              - button "Expand page Untitled Add sub-page More actions" [ref=e43] [cursor=pointer]:
+                - generic [ref=e44]:
+                  - button "Expand page" [ref=e45]
+                  - generic "Untitled" [ref=e51]
+                - generic [ref=e52]:
+                  - button "Add sub-page" [ref=e53]
+                  - button "More actions" [ref=e55]
+              - button "Expand page Untitled Add sub-page More actions" [ref=e61] [cursor=pointer]:
+                - generic [ref=e62]:
+                  - button "Expand page" [ref=e63]
+                  - generic "Untitled" [ref=e69]
+                - generic [ref=e70]:
+                  - button "Add sub-page" [ref=e71]
+                  - button "More actions" [ref=e73]
+              - button "Expand page 😄 Untitled Add sub-page More actions" [ref=e79] [cursor=pointer]:
+                - generic [ref=e80]:
+                  - button "Expand page" [ref=e81]
+                  - generic [ref=e84]: 😄
+                  - generic "Untitled" [ref=e85]
+                - generic [ref=e86]:
+                  - button "Add sub-page" [ref=e87]
+                  - button "More actions" [ref=e89]
+            - generic [ref=e112]:
+              - paragraph [ref=e113]: Notes
+              - generic [ref=e116]:
+                - button [ref=e252] [cursor=pointer]:
+                  - button "Expand page Untitled Add sub-page More actions" [ref=e253]:
+                    - generic [ref=e254]:
+                      - button "Expand page" [ref=e262]
+                      - generic "Untitled" [ref=e268]
+                    - generic [ref=e269]:
+                      - button "Add sub-page" [ref=e270]
+                      - button "More actions" [ref=e272]
+                - button [ref=e117] [cursor=pointer]:
+                  - button "Expand page Untitled Add sub-page More actions" [ref=e118]:
+                    - generic [ref=e119]:
+                      - button "Expand page" [ref=e127]
+                      - generic "Untitled" [ref=e133]
+                    - generic [ref=e134]:
+                      - button "Add sub-page" [ref=e135]
+                      - button "More actions" [ref=e137]
+                - button [ref=e142] [cursor=pointer]:
+                  - button "Expand page Untitled Add sub-page More actions" [ref=e143]:
+                    - generic [ref=e144]:
+                      - button "Expand page" [ref=e152]
+                      - generic "Untitled" [ref=e158]
+                    - generic [ref=e159]:
+                      - button "Add sub-page" [ref=e160]
+                      - button "More actions" [ref=e162]
+                - button [ref=e167] [cursor=pointer]:
+                  - button "Expand page Untitled Add sub-page More actions" [ref=e168]:
+                    - generic [ref=e169]:
+                      - button "Expand page" [ref=e177]
+                      - generic "Untitled" [ref=e183]
+                    - generic [ref=e184]:
+                      - button "Add sub-page" [ref=e185]
+                      - button "More actions" [ref=e187]
+                - status [ref=e192]
+          - generic:
+            - button
+        - button "Add a page" [ref=e193] [cursor=pointer]:
+          - generic "Add a page" [ref=e196]
+        - button [ref=e197] [cursor=pointer]:
+          - button "Trash" [ref=e198]:
+            - generic "Trash" [ref=e203]
+    - navigation [ref=e278]:
+      - generic [ref=e279]:
+        - button "Untitled" [ref=e281] [cursor=pointer]
+        - generic [ref=e283]:
+          - button "Publish" [ref=e284] [cursor=pointer]
+          - button "Favorite" [ref=e286] [cursor=pointer]
+          - button "Page actions" [ref=e287] [cursor=pointer]
+    - main [ref=e205]:
+      - generic [ref=e206]:
+        - heading "Command Palette" [level=2] [ref=e207]
+        - paragraph [ref=e208]: Search for a command to run...
+      - generic [ref=e290]:
+        - generic [ref=e291]:
+          - generic [ref=e292]:
+            - button "Add icon" [ref=e293] [cursor=pointer]
+            - button "Add Cover" [ref=e294] [cursor=pointer]
+          - textbox "Untitled" [ref=e295] [cursor=pointer]
+        - textbox [ref=e298]:
+          - generic [ref=e302]:
+            - paragraph [ref=e303]
+            - text: Enter text or type '/' for commands
+  - alert [ref=e213]: Untitled | Zotion

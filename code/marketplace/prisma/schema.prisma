@@ -1,0 +1,790 @@
+// Lược đồ toàn hệ thống — Prisma bên Marketplace là nơi duy nhất quản lý (mục 7.1).
+// Bám theo mục VII của đặc tả nghiệp vụ V5. Phần bổ sung ngoài đặc tả được đánh dấu [BỔ SUNG].
+// Tiền: số nguyên đồng (BigInt). Tỉ lệ: Decimal. Thời gian: timestamptz.
+// Mã TypeScript dùng chữ lạc đà, cơ sở dữ liệu dùng gạch dưới qua @map/@@map.
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ───────────────────────── 7.1. Người dùng và gian hàng ─────────────────────────
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String?  @unique
+  phone        String?  @unique
+  passwordHash String   @map("password_hash")
+  fullName     String   @map("full_name")
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  roles         UserRole[]      @relation("UserRoles")
+  addresses     Address[]
+  buyerProfile  BuyerProfile?
+  seller        Seller?
+  orders        Order[]
+  refreshTokens RefreshToken[]
+
+  @@map("users")
+}
+
+model Role {
+  id    Int        @id @default(autoincrement())
+  // buyer, seller, moderator, support, risk_officer, sysadmin
+  code  String     @unique
+  name  String
+  users UserRole[]
+
+  @@map("roles")
+}
+
+model UserRole {
+  userId    Int      @map("user_id")
+  roleId    Int      @map("role_id")
+  grantedBy Int?     @map("granted_by")
+  grantedAt DateTime @default(now()) @map("granted_at") @db.Timestamptz(3)
+
+  user User @relation("UserRoles", fields: [userId], references: [id])
+  role Role @relation(fields: [roleId], references: [id])
+
+  @@id([userId, roleId])
+  @@map("user_roles")
+}
+
+model Address {
+  id        Int     @id @default(autoincrement())
+  userId    Int     @map("user_id")
+  recipient String
+  phone     String
+  address   String
+  isDefault Boolean @default(false) @map("is_default")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@map("addresses")
+}
+
+model BuyerProfile {
+  userId          Int      @id @map("user_id")
+  totalOrders     Int      @default(0) @map("total_orders")
+  completedOrders Int      @default(0) @map("completed_orders")
+  refusedOrders   Int      @default(0) @map("refused_orders")
+  refusalRate     Decimal  @default(0) @map("refusal_rate") @db.Decimal(5, 4)
+  totalSpent      BigInt   @default(0) @map("total_spent")
+  codAllowed      Boolean  @default(true) @map("cod_allowed")
+  updatedAt       DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("buyer_profiles")
+}
+
+enum SellerStatus {
+  PENDING
+  ACTIVE
+  REJECTED
+  SUSPENDED
+
+  @@map("seller_status")
+}
+
+model Seller {
+  id             Int          @id @default(autoincrement())
+  userId         Int          @unique @map("user_id")
+  shopName       String       @map("shop_name")
+  description    String?
+  avatar         String?
+  pickupAddress  String       @map("pickup_address")
+  status         SellerStatus @default(PENDING)
+  ratingAvg      Decimal      @default(0) @map("rating_avg") @db.Decimal(3, 2)
+  totalOrders    Int          @default(0) @map("total_orders")
+  completionRate Decimal      @default(0) @map("completion_rate") @db.Decimal(5, 4)
+  cancelRate     Decimal      @default(0) @map("cancel_rate") @db.Decimal(5, 4)
+  approvedAt     DateTime?    @map("approved_at") @db.Timestamptz(3)
+  createdAt      DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user      User          @relation(fields: [userId], references: [id])
+  products  Product[]
+  subOrders SubOrder[]
+  wallet    SellerWallet?
+
+  @@map("sellers")
+}
+
+// ───────────────────────── 7.2. Sản phẩm ─────────────────────────
+
+model Category {
+  id             Int     @id @default(autoincrement())
+  name           String
+  slug           String  @unique
+  parentId       Int?    @map("parent_id")
+  // Tỉ lệ hoa hồng hiện hành; chốt sang order_items.commission_rate_snapshot lúc đặt hàng.
+  commissionRate Decimal @map("commission_rate") @db.Decimal(5, 4)
+
+  parent   Category?  @relation("CategoryTree", fields: [parentId], references: [id])
+  children Category[] @relation("CategoryTree")
+  products Product[]
+
+  @@map("categories")
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  sellerId    Int      @map("seller_id")
+  categoryId  Int      @map("category_id")
+  name        String
+  description String   @default("")
+  price       BigInt
+  // Trừ bằng UPDATE có điều kiện, không có cột version (mục 3.4).
+  stock       Int
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  seller   Seller         @relation(fields: [sellerId], references: [id])
+  category Category       @relation(fields: [categoryId], references: [id])
+  images   ProductImage[]
+
+  @@index([sellerId])
+  @@index([categoryId])
+  @@map("products")
+}
+
+model ProductImage {
+  id        Int    @id @default(autoincrement())
+  productId Int    @map("product_id")
+  url       String
+  sortOrder Int    @default(0) @map("sort_order")
+
+  product Product @relation(fields: [productId], references: [id])
+
+  @@map("product_images")
+}
+
+// ───────────────────────── 7.3. Đơn hàng ─────────────────────────
+
+model Cart {
+  id     Int        @id @default(autoincrement())
+  userId Int        @unique @map("user_id")
+  items  CartItem[]
+
+  @@map("carts")
+}
+
+model CartItem {
+  id        Int @id @default(autoincrement())
+  cartId    Int @map("cart_id")
+  productId Int @map("product_id")
+  quantity  Int
+
+  cart Cart @relation(fields: [cartId], references: [id])
+
+  @@unique([cartId, productId])
+  @@map("cart_items")
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PROCESSING
+  COMPLETED
+  CANCELLED
+
+  @@map("order_status")
+}
+
+enum PaymentMethod {
+  prepaid
+  cod
+
+  @@map("payment_method")
+}
+
+enum OrderPaymentStatus {
+  PENDING
+  PAID
+  COD
+  REFUND_REQUIRED
+
+  @@map("order_payment_status")
+}
+
+model Order {
+  id              Int                @id @default(autoincrement())
+  userId          Int                @map("user_id")
+  // Chốt chặn thật chống đặt trùng (mục 3.4); Redis chỉ là lớp chặn sớm.
+  idempotencyKey  String             @unique @map("idempotency_key")
+  total           BigInt
+  shippingAddress String             @map("shipping_address")
+  paymentMethod   PaymentMethod      @map("payment_method")
+  paymentStatus   OrderPaymentStatus @map("payment_status")
+  status          OrderStatus
+  createdAt       DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user      User       @relation(fields: [userId], references: [id])
+  subOrders SubOrder[]
+  payments  Payment[]
+
+  @@index([userId, status])
+  @@index([status, createdAt])
+  @@map("orders")
+}
+
+enum SubOrderStatus {
+  PLACED
+  AWAITING_CONFIRM
+  CONFIRMED
+  SHIPPED
+  DELIVERY_FAILED
+  DELIVERED
+  COMPLETED
+  CANCELLED
+  REFUNDED
+
+  @@map("sub_order_status")
+}
+
+enum SubOrderPaymentStatus {
+  PENDING
+  PAID
+  COD_UNCOLLECTED
+  COD_COLLECTED
+  COD_SETTLED
+  REFUNDED
+
+  @@map("sub_order_payment_status")
+}
+
+enum RiskStatus {
+  PENDING
+  CLEARED
+  WATCH
+  HOLD
+  RELEASED
+  REJECTED
+
+  @@map("risk_status")
+}
+
+enum SettlementStatus {
+  NOT_FUNDED
+  HELD
+  ON_HOLD
+  RELEASED
+  REFUNDED
+
+  @@map("settlement_status")
+}
+
+model SubOrder {
+  id                    Int                   @id @default(autoincrement())
+  orderId               Int                   @map("order_id")
+  sellerId              Int                   @map("seller_id")
+  // Tổng giá gốc các dòng (giá × số lượng).
+  subtotal              BigInt
+  sellerDiscountAmount  BigInt                @default(0) @map("seller_discount_amount")
+  platformSubsidyAmount BigInt                @default(0) @map("platform_subsidy_amount")
+  shippingFee           BigInt                @map("shipping_fee")
+  // [BỔ SUNG] Tỉ lệ phí giao dịch chốt lúc đặt hàng (thiết kế 3.4, CONSTRAINTS 2.5); đặc tả V5 thiếu cột này.
+  feeRateSnapshot       Decimal               @map("fee_rate_snapshot") @db.Decimal(5, 4)
+  status                SubOrderStatus
+  paymentStatus         SubOrderPaymentStatus @map("payment_status")
+  riskStatus            RiskStatus            @default(PENDING) @map("risk_status")
+  settlementStatus      SettlementStatus      @default(NOT_FUNDED) @map("settlement_status")
+  trackingCode          String?               @map("tracking_code")
+  deliveredAt           DateTime?             @map("delivered_at") @db.Timestamptz(3)
+  riskRequestedAt       DateTime              @default(now()) @map("risk_requested_at") @db.Timestamptz(3)
+  releaseDueAt          DateTime?             @map("release_due_at") @db.Timestamptz(3)
+  createdAt             DateTime              @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  order          Order           @relation(fields: [orderId], references: [id])
+  seller         Seller          @relation(fields: [sellerId], references: [id])
+  items          OrderItem[]
+  shipment       Shipment?
+  codSettlement  CodSettlement?
+  returnRequests ReturnRequest[]
+  disputes       Dispute[]
+
+  @@index([orderId])
+  @@index([sellerId, status])
+  @@index([status, releaseDueAt])
+  @@index([riskStatus, riskRequestedAt])
+  @@index([paymentStatus])
+  @@map("sub_orders")
+}
+
+model OrderItem {
+  id                     Int     @id @default(autoincrement())
+  subOrderId             Int     @map("sub_order_id")
+  productId              Int     @map("product_id")
+  quantity               Int
+  // Đơn giá lúc đặt.
+  price                  BigInt
+  sellerDiscountAlloc    BigInt  @default(0) @map("seller_discount_alloc")
+  platformDiscountAlloc  BigInt  @default(0) @map("platform_discount_alloc")
+  commissionRateSnapshot Decimal @map("commission_rate_snapshot") @db.Decimal(5, 4)
+  // Tính một lần lúc đặt từ giá trị đã chốt: làm_tròn((giá × SL − seller_discount_alloc) × tỉ lệ).
+  commissionAmount       BigInt  @map("commission_amount")
+
+  subOrder SubOrder @relation(fields: [subOrderId], references: [id])
+
+  @@index([subOrderId])
+  @@map("order_items")
+}
+
+enum ShipmentStatus {
+  CREATED
+  PICKED_UP
+  IN_TRANSIT
+  DELIVERED
+  FAILED
+  RETURNED
+
+  @@map("shipment_status")
+}
+
+model Shipment {
+  id                 Int            @id @default(autoincrement())
+  subOrderId         Int            @unique @map("sub_order_id")
+  trackingCode       String         @unique @map("tracking_code")
+  status             ShipmentStatus @default(CREATED)
+  weightKg           Decimal?       @map("weight_kg") @db.Decimal(8, 3)
+  codCollectedAmount BigInt?        @map("cod_collected_amount")
+  codCollectedAt     DateTime?      @map("cod_collected_at") @db.Timestamptz(3)
+  updatedAt          DateTime       @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  subOrder SubOrder @relation(fields: [subOrderId], references: [id])
+
+  @@map("shipments")
+}
+
+enum PaymentRecordStatus {
+  PAID
+  REFUND_REQUIRED
+
+  @@map("payment_record_status")
+}
+
+// Áp dụng cho thanh toán trả trước.
+model Payment {
+  id           Int                 @id @default(autoincrement())
+  orderId      Int                 @map("order_id")
+  // Cổng gửi lại webhook thì dừng ở ràng buộc này (mục 3.9).
+  gatewayTxnId String              @unique @map("gateway_txn_id")
+  amount       BigInt
+  status       PaymentRecordStatus
+  paidAt       DateTime            @default(now()) @map("paid_at") @db.Timestamptz(3)
+
+  order Order @relation(fields: [orderId], references: [id])
+
+  @@map("payments")
+}
+
+enum CodSettlementStatus {
+  SETTLED
+
+  @@map("cod_settlement_status")
+}
+
+// Mỗi đơn COD chỉ được xác nhận đối soát thành công một lần.
+model CodSettlement {
+  id            Int                 @id @default(autoincrement())
+  subOrderId    Int                 @unique @map("sub_order_id")
+  settlementRef String              @unique @map("settlement_ref")
+  amount        BigInt
+  status        CodSettlementStatus
+  settledAt     DateTime            @default(now()) @map("settled_at") @db.Timestamptz(3)
+
+  subOrder SubOrder @relation(fields: [subOrderId], references: [id])
+
+  @@map("cod_settlements")
+}
+
+// ───────────────────────── 7.4. Tài chính ─────────────────────────
+
+model SellerWallet {
+  sellerId         Int      @id @map("seller_id")
+  availableBalance BigInt   @default(0) @map("available_balance")
+  holdingBalance   BigInt   @default(0) @map("holding_balance")
+  lockedBalance    BigInt   @default(0) @map("locked_balance")
+  updatedAt        DateTime @default(now()) @map("updated_at") @db.Timestamptz(3)
+
+  seller Seller @relation(fields: [sellerId], references: [id])
+
+  @@map("seller_wallets")
+}
+
+enum WalletTxnType {
+  hold
+  release
+  commission
+  transaction_fee
+  refund
+  freeze
+  unfreeze
+  withdraw_lock
+  withdraw_complete
+  withdraw_cancel
+
+  @@map("wallet_txn_type")
+}
+
+enum WalletBucket {
+  holding
+  available
+  locked
+
+  @@map("wallet_bucket")
+}
+
+// Sổ cái chỉ thêm. Ý nghĩa từng type với ba bucket xem src/wallet/ledger.types.ts.
+model WalletTransaction {
+  id           BigInt        @id @default(autoincrement())
+  sellerId     Int           @map("seller_id")
+  subOrderId   Int?          @map("sub_order_id")
+  withdrawalId Int?          @map("withdrawal_id")
+  type         WalletTxnType
+  amount       BigInt
+  bucket       WalletBucket
+  balanceAfter BigInt        @map("balance_after")
+  note         String?
+  createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@unique([subOrderId, type])
+  @@unique([withdrawalId, type])
+  @@index([sellerId, createdAt])
+  @@map("wallet_transactions")
+}
+
+enum WithdrawalStatus {
+  PENDING
+  PAID
+  REJECTED
+
+  @@map("withdrawal_status")
+}
+
+model Withdrawal {
+  id          Int              @id @default(autoincrement())
+  sellerId    Int              @map("seller_id")
+  amount      BigInt
+  status      WithdrawalStatus @default(PENDING)
+  requestedAt DateTime         @default(now()) @map("requested_at") @db.Timestamptz(3)
+  processedAt DateTime?        @map("processed_at") @db.Timestamptz(3)
+
+  @@index([sellerId, status])
+  @@map("withdrawals")
+}
+
+enum PromotionTxnType {
+  subsidy
+  subsidy_reversal
+
+  @@map("promotion_txn_type")
+}
+
+// Ghi nhận trợ giá của sàn và bút toán đảo khi hủy/trả hàng.
+model PlatformPromotionTransaction {
+  id         BigInt           @id @default(autoincrement())
+  voucherId  Int              @map("voucher_id")
+  orderId    Int              @map("order_id")
+  subOrderId Int              @map("sub_order_id")
+  type       PromotionTxnType
+  amount     BigInt
+  createdAt  DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@unique([subOrderId, type])
+  @@map("platform_promotion_transactions")
+}
+
+// ───────────────────────── 7.5. Đánh giá và khiếu nại ─────────────────────────
+
+model ProductReview {
+  id            Int      @id @default(autoincrement())
+  subOrderId    Int      @map("sub_order_id")
+  productId     Int      @map("product_id")
+  sellerId      Int      @map("seller_id")
+  userId        Int      @map("user_id")
+  productRating Int      @map("product_rating")
+  content       String   @default("")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@unique([subOrderId, productId])
+  @@map("product_reviews")
+}
+
+model SellerReview {
+  id           Int      @id @default(autoincrement())
+  subOrderId   Int      @unique @map("sub_order_id")
+  sellerId     Int      @map("seller_id")
+  userId       Int      @map("user_id")
+  sellerRating Int      @map("seller_rating")
+  content      String   @default("")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@map("seller_reviews")
+}
+
+model ReviewReply {
+  id         Int      @id @default(autoincrement())
+  // product | seller
+  reviewType String   @map("review_type")
+  reviewId   Int      @map("review_id")
+  sellerId   Int      @map("seller_id")
+  content    String
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@unique([reviewType, reviewId])
+  @@map("review_replies")
+}
+
+enum ReturnStatus {
+  PENDING
+  ACCEPTED
+  REJECTED_BY_SELLER
+  ESCALATED
+  REFUNDED
+  CLOSED
+
+  @@map("return_status")
+}
+
+model ReturnRequest {
+  id                Int          @id @default(autoincrement())
+  subOrderId        Int          @map("sub_order_id")
+  reason            String
+  status            ReturnStatus @default(PENDING)
+  refundAmount      BigInt?      @map("refund_amount")
+  createdAt         DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  sellerRespondedAt DateTime?    @map("seller_responded_at") @db.Timestamptz(3)
+  resolvedAt        DateTime?    @map("resolved_at") @db.Timestamptz(3)
+
+  subOrder SubOrder @relation(fields: [subOrderId], references: [id])
+
+  @@index([subOrderId, status])
+  @@map("return_requests")
+}
+
+enum DisputeStatus {
+  OPEN
+  RESOLVED
+
+  @@map("dispute_status")
+}
+
+model Dispute {
+  id          Int           @id @default(autoincrement())
+  subOrderId  Int           @map("sub_order_id")
+  openedBy    Int           @map("opened_by")
+  description String
+  status      DisputeStatus @default(OPEN)
+  resolution  String?
+  handledBy   Int?          @map("handled_by")
+  createdAt   DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  subOrder SubOrder @relation(fields: [subOrderId], references: [id])
+
+  @@index([subOrderId, status])
+  @@map("disputes")
+}
+
+// ───────────────────────── 7.6. Tương tác người dùng ─────────────────────────
+
+model Favorite {
+  userId    Int      @map("user_id")
+  productId Int      @map("product_id")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@id([userId, productId])
+  @@map("favorites")
+}
+
+model ShopFollow {
+  userId    Int      @map("user_id")
+  sellerId  Int      @map("seller_id")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@id([userId, sellerId])
+  @@map("shop_follows")
+}
+
+model Notification {
+  id         BigInt   @id @default(autoincrement())
+  userId     Int      @map("user_id")
+  type       String
+  title      String
+  content    String
+  targetType String?  @map("target_type")
+  targetId   String?  @map("target_id")
+  isRead     Boolean  @default(false) @map("is_read")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([userId, isRead, createdAt])
+  @@map("notifications")
+}
+
+model ProductRelation {
+  productId        Int      @map("product_id")
+  relatedProductId Int      @map("related_product_id")
+  score            Decimal  @db.Decimal(10, 4)
+  updatedAt        DateTime @default(now()) @map("updated_at") @db.Timestamptz(3)
+
+  @@id([productId, relatedProductId])
+  @@map("product_relations")
+}
+
+// ───────────────────────── 7.7. Khuyến mãi ─────────────────────────
+
+enum VoucherOwnerType {
+  platform
+  seller
+
+  @@map("voucher_owner_type")
+}
+
+enum DiscountType {
+  percent
+  fixed
+
+  @@map("discount_type")
+}
+
+enum VoucherScopeType {
+  platform
+  shop
+  category
+
+  @@map("voucher_scope_type")
+}
+
+model Voucher {
+  id             Int              @id @default(autoincrement())
+  code           String           @unique
+  ownerType      VoucherOwnerType @map("owner_type")
+  sellerId       Int?             @map("seller_id")
+  discountType   DiscountType     @map("discount_type")
+  // percent: số phần trăm nguyên (1..100); fixed: số đồng.
+  discountValue  BigInt           @map("discount_value")
+  maxDiscount    BigInt?          @map("max_discount")
+  minOrderValue  BigInt           @default(0) @map("min_order_value")
+  totalLimit     Int              @map("total_limit")
+  // Cập nhật bằng UPDATE có điều kiện, không đọc rồi ghi (mục 7.7).
+  usedCount      Int              @default(0) @map("used_count")
+  perUserLimit   Int              @default(1) @map("per_user_limit")
+  scopeType      VoucherScopeType @map("scope_type")
+  scopeId        Int?             @map("scope_id")
+  startsAt       DateTime         @map("starts_at") @db.Timestamptz(3)
+  endsAt         DateTime         @map("ends_at") @db.Timestamptz(3)
+  isActive       Boolean          @default(true) @map("is_active")
+  createdAt      DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@map("vouchers")
+}
+
+model VoucherUsage {
+  id                    Int      @id @default(autoincrement())
+  voucherId             Int      @map("voucher_id")
+  userId                Int      @map("user_id")
+  orderId               Int      @map("order_id")
+  subOrderId            Int      @map("sub_order_id")
+  discountAmount        BigInt   @map("discount_amount")
+  sellerDiscountAmount  BigInt   @map("seller_discount_amount")
+  platformSubsidyAmount BigInt   @map("platform_subsidy_amount")
+  createdAt             DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([voucherId, userId])
+  @@map("voucher_usages")
+}
+
+model SavedVoucher {
+  userId    Int      @map("user_id")
+  voucherId Int      @map("voucher_id")
+  savedAt   DateTime @default(now()) @map("saved_at") @db.Timestamptz(3)
+
+  @@id([userId, voucherId])
+  @@map("saved_vouchers")
+}
+
+// ───────────────────────── 7.8. Nhắn tin ─────────────────────────
+
+model Conversation {
+  id            Int       @id @default(autoincrement())
+  buyerId       Int       @map("buyer_id")
+  sellerId      Int       @map("seller_id")
+  lastMessageAt DateTime? @map("last_message_at") @db.Timestamptz(3)
+  buyerUnread   Int       @default(0) @map("buyer_unread")
+  sellerUnread  Int       @default(0) @map("seller_unread")
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@unique([buyerId, sellerId])
+  @@map("conversations")
+}
+
+model Message {
+  id             BigInt   @id @default(autoincrement())
+  conversationId Int      @map("conversation_id")
+  senderId       Int      @map("sender_id")
+  senderType     String   @map("sender_type")
+  content        String
+  attachmentUrl  String?  @map("attachment_url")
+  isRead         Boolean  @default(false) @map("is_read")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([conversationId, createdAt])
+  @@map("messages")
+}
+
+// ───────────────────────── 7.9. Nhật ký thao tác quản trị ─────────────────────────
+
+// Chỉ ghi thêm; quyền UPDATE/DELETE bị thu hồi ở tệp di trú cấp quyền.
+model AdminLog {
+  id          BigInt   @id @default(autoincrement())
+  actorId     Int      @map("actor_id")
+  actorRole   String   @map("actor_role")
+  action      String
+  targetType  String   @map("target_type")
+  targetId    String   @map("target_id")
+  reason      String?
+  beforeValue Json?    @map("before_value")
+  afterValue  Json?    @map("after_value")
+  ipAddress   String?  @map("ip_address")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([targetType, targetId])
+  @@index([actorId, createdAt])
+  @@map("admin_logs")
+}
+
+// ───────────────────────── [BỔ SUNG] Hạ tầng ─────────────────────────
+
+// [BỔ SUNG] Hộp thư đi (thiết kế 3.4, 3.7); đặc tả V5 không liệt kê.
+model OutboxEvent {
+  id           BigInt    @id @default(autoincrement())
+  type         String
+  payload      Json
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  claimedUntil DateTime? @map("claimed_until") @db.Timestamptz(3)
+  sentAt       DateTime? @map("sent_at") @db.Timestamptz(3)
+
+  @@index([sentAt, id])
+  @@map("outbox_events")
+}
+
+// [BỔ SUNG] Mã làm mới lưu dạng băm, xoay vòng mỗi lần dùng (thiết kế 7.3); đặc tả V5 không liệt kê.
+model RefreshToken {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  tokenHash String   @unique @map("token_hash")
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@map("refresh_tokens")
+}

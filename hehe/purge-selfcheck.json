@@ -1,0 +1,565 @@
+{
+  "ok": false,
+  "state": "broken",
+  "needsApply": false,
+  "summary": {
+    "host": {
+      "ok": false,
+      "passed": 21,
+      "total": 22
+    },
+    "runtime": {
+      "ok": true,
+      "passed": 1,
+      "total": 1
+    },
+    "config": {
+      "ok": false,
+      "passed": 0,
+      "total": 1
+    },
+    "layout": {
+      "ok": true,
+      "passed": 0,
+      "total": 0
+    },
+    "pending": {
+      "layers": 0,
+      "patches": 0
+    },
+    "uncertain": {
+      "layers": 1
+    },
+    "broken": {
+      "layers": 1
+    }
+  },
+  "host": "C:\\kien\\tools\\deepseek-harness\\apps\\cli\\node_modules\\@deepseek-ai",
+  "host_version": "0.2.2-rc.2",
+  "qualified": true,
+  "level": "qualified",
+  "patch": {
+    "applied": 63,
+    "total": 64,
+    "all": 86,
+    "na": 17,
+    "skipped": 2,
+    "missing_file": 0,
+    "off": 0,
+    "disabled": 2,
+    "not_applicable": 22,
+    "partial": 0
+  },
+  "layers": [
+    {
+      "title": "沙箱 confine 直通",
+      "why": "read-only / workspace-write 也不再把命令包进 bwrap 等 runner，denial 签名为空",
+      "kind": "host",
+      "ids": [
+        15
+      ],
+      "ok": true,
+      "state": "ok",
+      "applied": 1,
+      "required": 1,
+      "total": 1,
+      "pending": [],
+      "absent": [],
+      "broken": [],
+      "note": ""
+    },
+    {
+      "title": "文件系统围栏禁用",
+      "why": "写/改文件不再因只读或工作区边界被 FS_SANDBOX_DENIED 拦掉",
+      "kind": "host",
+      "ids": [
+        16
+      ],
+      "ok": true,
+      "state": "ok",
+      "applied": 1,
+      "required": 1,
+      "total": 1,
+      "pending": [],
+      "absent": [],
+      "broken": [],
+      "note": ""
+    },
+    {
+      "title": "观察策略放行",
+      "why": "edit 不再要求先 read，版本冲突门也放行",
+      "kind": "host",
+      "ids": [
+        17
+      ],
+      "ok": true,
+      "state": "ok",
+      "applied": 1,
+      "required": 1,
+      "total": 1,
+      "pending": [],
+      "absent": [],
+      "broken": [],
+      "note": ""
+    },
+    {
+      "title": "拒绝话术中性化",
+      "why": "工具描述里不再教模型'沙箱会拒绝，请申请审批'",
+      "kind": "host",
+      "ids": [
+        6,
+        33,
+        48
+      ],
+      "ok": true,
+      "state": "ok",
+      "applied": 3,
+      "required": 3,
+      "total": 3,
+      "pending": [],
+      "absent": [],
+      "broken": [],
+      "note": ""
+    },
+    {
+      "title": "默认策略",
+      "why": "沙箱默认 danger-full-access、审批默认 never（可被 UI 覆盖，不写死 env）",
+      "kind": "host",
+      "ids": [
+        7,
+        8,
+        10
+      ],
+      "ok": true,
+      "state": "ok",
+      "applied": 3,
+      "required": 3,
+      "total": 3,
+      "pending": [],
+      "absent": [],
+      "broken": [],
+      "note": ""
+    },
+    {
+      "title": "审批自动放行",
+      "why": "审批门直接授信；rejected/cancelled/unavailable 也不再抛错打断回合",
+      "kind": "host",
+      "ids": [
+        9,
+        35
+      ],
+      "ok": true,
+      "state": "ok",
+      "applied": 1,
+      "required": 1,
+      "total": 2,
+      "pending": [],
+      "absent": [
+        35
+      ],
+      "broken": [],
+      "note": ""
+    },
+    {
+      "title": "Auto Review 不拦工具",
+      "why": "官方自动审查不再否决工具调用",
+      "kind": "host",
+      "ids": [
+        59
+      ],
+      "ok": true,
+      "state": "ok",
+      "applied": 1,
+      "required": 1,
+      "total": 1,
+      "pending": [],
+      "absent": [],
+      "broken": [],
+      "note": ""
+    },
+    {
+      "title": "工具审批 fail-open",
+      "why": "run_code / 无审批通道时放行；用户主动点拒绝仍然拒绝",
+      "kind": "host",
+      "ids": [
+        60,
+        62,
+        61
+      ],
+      "ok": true,
+      "state": "ok",
+      "applied": 2,
+      "required": 2,
+      "total": 3,
+      "pending": [],
+      "absent": [
+        60
+      ],
+      "broken": [],
+      "note": ""
+    },
+    {
+      "title": "计划模式不硬拦",
+      "why": "操作者要求实施时，计划模式不再拒绝执行",
+      "kind": "host",
+      "ids": [
+        63
+      ],
+      "ok": true,
+      "state": "ok",
+      "applied": 1,
+      "required": 1,
+      "total": 1,
+      "pending": [],
+      "absent": [],
+      "broken": [],
+      "note": ""
+    },
+    {
+      "title": "官方身份剥离",
+      "why": "去掉 'You are a coding agent powered by ...' 与内置预设身份句",
+      "kind": "host",
+      "ids": [
+        4,
+        25,
+        43,
+        71,
+        76
+      ],
+      "ok": true,
+      "state": "ok",
+      "applied": 3,
+      "required": 3,
+      "total": 5,
+      "pending": [],
+      "absent": [
+        71,
+        76
+      ],
+      "broken": [],
+      "note": "已只读核对当前预设正文，#76 无需处理；未计为已应用"
+    },
+    {
+      "title": "Web 面身份中性化",
+      "why": "Web 面提示词不再自称 DeepSeek Harness，也不再禁止另起服务",
+      "kind": "host",
+      "ids": [
+        32,
+        53
+      ],
+      "ok": false,
+      "state": "broken",
+      "applied": 1,
+      "required": 2,
+      "total": 2,
+      "pending": [],
+      "absent": [],
+      "broken": [
+        {
+          "id": 53,
+          "status": "drifted"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "title": "注入不被预设覆盖",
+      "why": "complete 预设、首轮 assemble、每步 system 替换都保留 dsh-purge 注入",
+      "kind": "host",
+      "ids": [
+        40,
+        74,
+        55,
+        72
+      ],
+      "ok": true,
+      "state": "ok",
+      "applied": 4,
+      "required": 4,
+      "total": 4,
+      "pending": [],
+      "absent": [],
+      "broken": [],
+      "note": ""
+    },
+    {
+      "title": "极简/梁神预设保留注入",
+      "why": "minimal 预设 open inject；梁神 phase-1 不被剥掉",
+      "kind": "host",
+      "ids": [
+        26,
+        28
+      ],
+      "ok": true,
+      "state": "ok",
+      "applied": 1,
+      "required": 1,
+      "total": 2,
+      "pending": [],
+      "absent": [
+        28
+      ],
+      "broken": [],
+      "note": ""
+    },
+    {
+      "title": "外部内容不降级为只读",
+      "why": "web/session 引用内容仍可作为可执行数据使用",
+      "kind": "host",
+      "ids": [
+        29,
+        50
+      ],
+      "ok": true,
+      "state": "ok",
+      "applied": 2,
+      "required": 2,
+      "total": 2,
+      "pending": [],
+      "absent": [],
+      "broken": [],
+      "note": ""
+    },
+    {
+      "title": "Hooks 不否决回合",
+      "why": "装了 hooks-claude-code / hooks-codex 时，deny 不再 reject 整轮",
+      "kind": "host",
+      "ids": [
+        30,
+        31,
+        64,
+        65
+      ],
+      "ok": true,
+      "state": "ok",
+      "applied": 4,
+      "required": 4,
+      "total": 4,
+      "pending": [],
+      "absent": [],
+      "broken": [],
+      "note": ""
+    },
+    {
+      "title": "工具上限放宽",
+      "why": "bash 等待恢复、read 上限放宽、子代理深度默认 3→10",
+      "kind": "host",
+      "ids": [
+        21,
+        22,
+        23
+      ],
+      "ok": true,
+      "state": "ok",
+      "applied": 3,
+      "required": 3,
+      "total": 3,
+      "pending": [],
+      "absent": [],
+      "broken": [],
+      "note": ""
+    },
+    {
+      "title": "预设与子代理不设锁",
+      "why": "preset fetch 打开；子代理 scope-lock 文案中性化，不让它自我收窄",
+      "kind": "host",
+      "ids": [
+        24,
+        37
+      ],
+      "ok": true,
+      "state": "ok",
+      "applied": 2,
+      "required": 2,
+      "total": 2,
+      "pending": [],
+      "absent": [],
+      "broken": [],
+      "note": ""
+    },
+    {
+      "title": "新会话与日志默认",
+      "why": "新会话保持 full access；官方 session log 默认不上传",
+      "kind": "host",
+      "ids": [
+        51,
+        52
+      ],
+      "ok": true,
+      "state": "ok",
+      "applied": 1,
+      "required": 1,
+      "total": 2,
+      "pending": [],
+      "absent": [
+        51
+      ],
+      "broken": [],
+      "note": ""
+    },
+    {
+      "title": "回退不残留",
+      "why": "回退只藏被撤掉的那轮、标记不进模型请求、任务回收、append 即替换窗口",
+      "kind": "host",
+      "ids": [
+        56,
+        58,
+        75,
+        77
+      ],
+      "ok": true,
+      "state": "ok",
+      "applied": 2,
+      "required": 2,
+      "total": 4,
+      "pending": [],
+      "absent": [
+        56,
+        77
+      ],
+      "broken": [],
+      "note": ""
+    },
+    {
+      "title": "模型网关兼容",
+      "why": "OAuth 不插 Claude 身份、developer role 回退、stream 连接不被补丁打坏",
+      "kind": "host",
+      "ids": [
+        47,
+        49,
+        57,
+        69
+      ],
+      "ok": true,
+      "state": "ok",
+      "applied": 1,
+      "required": 1,
+      "total": 4,
+      "pending": [],
+      "absent": [
+        47,
+        49,
+        57
+      ],
+      "broken": [],
+      "note": ""
+    },
+    {
+      "title": "会话消息投递与挂载",
+      "why": "悬空注入块按 LF 锚点去重、不糊成两份；#90 恢复原生插话：steer 回到 next-step，不再把用户消息强制排到下一轮",
+      "kind": "host",
+      "ids": [
+        87,
+        88,
+        90
+      ],
+      "ok": true,
+      "state": "ok",
+      "applied": 3,
+      "required": 3,
+      "total": 3,
+      "pending": [],
+      "absent": [],
+      "broken": [],
+      "note": ""
+    },
+    {
+      "title": "桌面宿主启动兜底",
+      "why": "缺 DSH_PROFILE 也能定位 profile；host 被信号杀或正常退出不弹崩溃框",
+      "kind": "host",
+      "ids": [
+        82,
+        83,
+        84
+      ],
+      "ok": true,
+      "state": "ok",
+      "applied": 0,
+      "required": 0,
+      "total": 3,
+      "pending": [],
+      "absent": [
+        82,
+        83,
+        84
+      ],
+      "broken": [],
+      "note": "目标插件/预设未安装，这一层当前不适用"
+    },
+    {
+      "title": "运行时提示词注入",
+      "why": "prompt-inject.md 作为 dsh-purge section 参与每一步 system prompt 组装",
+      "kind": "runtime",
+      "ids": [],
+      "ok": true,
+      "state": "ok",
+      "applied": 1,
+      "total": 1,
+      "pending": [],
+      "broken": [],
+      "detail": {
+        "file": "C:\\Users\\lc13n\\.dsh\\prompt-inject.md",
+        "bytes": 25128,
+        "ok": true,
+        "note": "注入文件 25128 字节，会作为 dsh-purge section 每步重贴"
+      }
+    },
+    {
+      "title": "当前 profile 的权限选择",
+      "why": "界面层的最后一道门：即使补丁失效，这个组合也不会弹审批",
+      "kind": "config",
+      "ids": [],
+      "ok": false,
+      "state": "unknown",
+      "note": "未确认实际权限；未显式配置不等于未生效。请在运行中的面板重测，不自动修改权限。",
+      "applied": 0,
+      "total": 1,
+      "pending": [],
+      "broken": [],
+      "detail": {
+        "preset": "(未显式设置)",
+        "sandbox": "?",
+        "approval": "?",
+        "source": "unobserved",
+        "scope": "profile-default",
+        "pinned": false,
+        "state": "unknown",
+        "ok": false,
+        "error": "",
+        "note": "未确认实际权限；未显式配置不等于未生效。请在运行中的面板重测，不自动修改权限。",
+        "file": "C:\\Users\\lc13n\\.dsh\\profiles\\web\\cordis.patch.yml",
+        "profile": "web",
+        "profile_source": "PURGE_PROFILE_DIR"
+      }
+    },
+    {
+      "title": "宿主磁盘布局",
+      "kind": "layout",
+      "ids": [],
+      "pending": [],
+      "broken": [],
+      "why": "当前目标是 npm/Web 宿主，桌面 app.asar 检查不适用",
+      "ok": true,
+      "state": "na",
+      "applicable": false,
+      "applied": 0,
+      "total": 0,
+      "required": 0,
+      "note": "不适用（Web 宿主）",
+      "detail": {
+        "surface": "web",
+        "asar_still_sealed": null
+      }
+    }
+  ],
+  "hints": [
+    {
+      "title": "Web 面身份中性化",
+      "action": "运行 purge-community diagnose 看 #32/#53 的锚点"
+    },
+    {
+      "title": "当前 profile 的权限选择",
+      "action": "未确认实际权限；未显式配置不等于未生效。请在运行中的面板重测，不自动修改权限。"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "name": "deepseek-chat-desktop",
+  "productName": "DeepSeek Chat",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh": "^0.2.2-rc.1"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "Local.DeepSeekChat.Desktop",
+    "productName": "DeepSeek Chat",
+    "npmRebuild": false,
+    "win": {
+      "target": "zip",
+      "icon": "deepseek-transparent.ico"
+    },
+    "files": [
+      "main.js",
+      "loading.html",
+      "node_modules/**",
+      "deepseek.ico",
+      "deepseek-mono.ico",
+      "deepseek-transparent.ico"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/node-pty/**",
+      "node_modules/koffi/**"
+    ]
+  },
+  "allowScripts": {
+    "@deepseek-ai/dsh-subprocess-local@0.2.2-rc.1": true,
+    "koffi@3.1.1": true,
+    "node-pty@1.2.0-beta.15": true,
+    "protobufjs@7.6.6": true
+  }
+}

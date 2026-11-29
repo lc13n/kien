@@ -1,0 +1,115 @@
+- generic:
+  - region "Notifications alt+T"
+  - generic: Change Cover Image
+  - generic:
+    - complementary:
+      - button [aria-hidden]
+      - generic [aria-hidden]:
+        - generic: Zotion
+        - button:
+          - generic: Search
+          - generic: Ctrl + K
+        - button:
+          - generic: Settings
+        - button:
+          - generic: New page
+      - generic:
+        - generic:
+          - generic:
+            - generic [aria-hidden]:
+              - button
+            - generic:
+              - generic:
+                - generic [aria-hidden]:
+                  - paragraph: Recently opened
+                  - generic:
+                    - button:
+                      - generic:
+                        - button
+                        - generic: Untitled
+                      - generic:
+                        - button
+                        - button
+                  - generic:
+                    - button:
+                      - generic:
+                        - button
+                        - generic: 😄
+                        - generic: Untitled
+                      - generic:
+                        - button
+                        - button
+                  - generic:
+                    - button:
+                      - generic:
+                        - button
+                        - generic: Untitled
+                      - generic:
+                        - button
+                        - button
+                  - generic:
+                    - button:
+                      - generic:
+                        - button
+                        - generic: Untitled
+                      - generic:
+                        - button
+                        - button
+                - generic:
+                  - paragraph [aria-hidden]: Notes
+                  - generic:
+                    - button [aria-hidden]:
+                      - button:
+                        - generic:
+                          - button
+                          - generic: Untitled
+                        - generic:
+                          - button
+                          - button
+                    - button [aria-hidden]:
+                      - button:
+                        - generic:
+                          - button
+                          - generic: Untitled
+                        - generic:
+                          - button
+                          - button
+                    - status
+            - generic [aria-hidden]:
+              - button
+        - button [aria-hidden]:
+          - generic: Add a page
+        - button [expanded] [aria-hidden]:
+          - button:
+            - generic: Trash
+    - main [aria-hidden]:
+      - generic:
+        - heading [level=2]: Command Palette
+        - paragraph: Search for a command to run...
+      - generic:
+        - heading [level=2]: Welcome to Zotion
+        - button: Create a note
+  - alert: Zotion
+  - generic [aria-hidden]:
+    - dialog:
+      - generic:
+        - generic:
+          - textbox:
+            - /placeholder: Filter by page title...
+          - generic:
+            - button
+        - generic:
+          - generic:
+            - button:
+              - generic: Untitled
+              - generic:
+                - button
+                - generic:
+                  - button
+  - alertdialog [ref=e479]:
+    - generic [ref=e480]:
+      - heading "Are you absolutely sure?" [level=2] [ref=e481]
+      - paragraph [ref=e482]: This action cannot be undone.
+    - generic [ref=e483]:
+      - button "Cancel" [active] [ref=e484] [cursor=pointer]
+      - button "Confirm" [ref=e485] [cursor=pointer]

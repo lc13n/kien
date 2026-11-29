@@ -1,0 +1,55 @@
+- generic [active] [ref=f1e1]:
+  - region "Notifications alt+T"
+  - heading "Change Cover Image" [level=2]
+  - generic [ref=f1e3]:
+    - navigation [ref=f1e4]:
+      - generic [ref=f1e5]:
+        - img "logo" [ref=f1e6]
+        - generic [ref=f1e7]: Zotion
+      - generic [ref=f1e9]:
+        - link "Enter Zotion" [ref=f1e236] [cursor=pointer]:
+          - /url: /documents
+        - button "Open user menu" [ref=f1e238] [cursor=pointer]:
+          - img "Test User's logo" [ref=f1e241]
+        - button "Toggle theme" [ref=f1e19] [cursor=pointer]
+    - main [ref=f1e21]:
+      - generic [ref=f1e22]:
+        - generic [ref=f1e23]:
+          - generic [ref=f1e24]:
+            - heading "Your Ideas💡, Documents📕, & Plans Welcome to Zotion" [level=1] [ref=f1e25]:
+              - generic [ref=f1e26]:
+                - text: Your Ideas💡, Documents📕, &
+                - generic [ref=f1e27]: Plans🚀
+              - generic [ref=f1e28]:
+                - text: Welcome to
+                - generic [ref=f1e29]: Zotion
+            - heading "Zotion is the connected workspace where better, faster work happens." [level=2] [ref=f1e30]
+            - link "Enter Zotion" [ref=f1e243] [cursor=pointer]:
+              - /url: /documents
+          - generic [ref=f1e42]:
+            - img "Idea" [ref=f1e44]
+            - img "Team" [ref=f1e46]
+        - generic [ref=f1e47]:
+          - generic [ref=f1e48]:
+            - img "logo" [ref=f1e49]
+            - generic [ref=f1e50]: Zotion
+          - link "Open project on GitHub" [ref=f1e52] [cursor=pointer]:
+            - /url: https://github.com/adityaphasu/notion-clone
+            - generic [ref=f1e53]: Github
+  - generic [ref=f1e58] [cursor=pointer]:
+    - button "Open Next.js Dev Tools" [ref=f1e59]
+    - generic [ref=f1e67]:
+      - button "Open issues overlay" [ref=f1e68]:
+        - generic [ref=f1e69]:
+          - generic [aria-hidden] [ref=f1e70]: "0"
+          - generic [ref=f1e71]: "1"
+        - generic [ref=f1e72]: Issue
+      - button "Collapse issues badge" [ref=f1e73]
+  - alert [ref=f1e63]
+  - generic [ref=f1e76]:
+    - button "Keyless prompt" [expanded] [ref=f1e77] [cursor=pointer]:
+      - generic [ref=f1e82]: You've created your first user!
+    - generic [ref=f1e86]:
+      - paragraph [ref=f1e88]: Head to the dashboard to customize authentication settings, view user info, and explore more features.
+      - link "Configure your application" [ref=f1e94] [cursor=pointer]:
+        - /url: https://dashboard.clerk.com/apps/claim?token=spa61oqpjd4spx3pd8ns7e65msj9jxxz0c4ikglf&return_url=http%3A%2F%2Flocalhost%3A3000%2F

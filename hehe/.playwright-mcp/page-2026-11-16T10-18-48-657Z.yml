@@ -1,0 +1,140 @@
+- generic [ref=f2e1]:
+  - generic [ref=f2e2]:
+    - generic [ref=f2e5]:
+      - list [ref=f2e7]:
+        - listitem [ref=f2e8]:
+          - link "ScopeWeaver ScopeWeaver" [ref=f2e9] [cursor=pointer]:
+            - /url: /function/tasks/
+            - img "ScopeWeaver" [ref=f2e10]
+            - generic [ref=f2e11]: ScopeWeaver
+      - generic [ref=f2e12]:
+        - generic [ref=f2e13]:
+          - generic [ref=f2e14]: Features
+          - list [ref=f2e16]:
+            - listitem [ref=f2e17]:
+              - link "Dashboard" [ref=f2e18] [cursor=pointer]:
+                - /url: /dashboard/
+            - listitem [ref=f2e25]:
+              - link "Chat" [ref=f2e26] [cursor=pointer]:
+                - /url: /chat/
+            - listitem [ref=f2e30]:
+              - link "Tasks" [ref=f2e31] [cursor=pointer]:
+                - /url: /function/tasks/
+            - listitem [ref=f2e37]:
+              - link "Findings" [ref=f2e38] [cursor=pointer]:
+                - /url: /function/findings/
+            - listitem [ref=f2e49]:
+              - link "Traffic" [ref=f2e50] [cursor=pointer]:
+                - /url: /function/traffic/
+            - listitem [ref=f2e54]:
+              - link "Tool executions" [ref=f2e55] [cursor=pointer]:
+                - /url: /function/commands/
+            - listitem [ref=f2e59]:
+              - link "LLM recordings" [ref=f2e60] [cursor=pointer]:
+                - /url: /function/llm-records/
+            - listitem [ref=f2e68]:
+              - link "Assets" [ref=f2e69] [cursor=pointer]:
+                - /url: /function/assets/
+            - listitem [ref=f2e76]:
+              - link "Asset sync" [ref=f2e77] [cursor=pointer]:
+                - /url: /function/sync/
+            - listitem [ref=f2e85]:
+              - link "Workspace" [ref=f2e86] [cursor=pointer]:
+                - /url: /function/workspace/
+        - generic [ref=f2e90]:
+          - generic [ref=f2e91]: System
+          - list [ref=f2e93]:
+            - listitem [ref=f2e94]:
+              - link "LLM" [active] [ref=f2e95] [cursor=pointer]:
+                - /url: /system/llm/
+            - listitem [ref=f2e105]:
+              - link "Agent" [ref=f2e106] [cursor=pointer]:
+                - /url: /system/agents/
+            - listitem [ref=f2e111]:
+              - link "MCP" [ref=f2e112] [cursor=pointer]:
+                - /url: /system/mcp/
+            - listitem [ref=f2e116]:
+              - link "Skill" [ref=f2e117] [cursor=pointer]:
+                - /url: /system/skills/
+            - listitem [ref=f2e122]:
+              - link "Tool" [ref=f2e123] [cursor=pointer]:
+                - /url: /system/tools/
+            - listitem [ref=f2e127]:
+              - link "Notifications" [ref=f2e128] [cursor=pointer]:
+                - /url: /system/notify/
+            - listitem [ref=f2e135]:
+              - link "Interception rules" [ref=f2e136] [cursor=pointer]:
+                - /url: /system/intercept/
+            - listitem [ref=f2e140]:
+              - link "Asset blocking" [ref=f2e141] [cursor=pointer]:
+                - /url: /system/intercept/assets/
+            - listitem [ref=f2e146]:
+              - link "Approval records" [ref=f2e147] [cursor=pointer]:
+                - /url: /system/intercept/approvals/
+            - listitem [ref=f2e152]:
+              - link "Logs" [ref=f2e153] [cursor=pointer]:
+                - /url: /system/logs/
+            - listitem [ref=f2e158]:
+              - link "System settings" [ref=f2e159] [cursor=pointer]:
+                - /url: /system/settings/
+      - generic [ref=f2e164]:
+        - generic [ref=f2e166]:
+          - generic [ref=f2e171]: Language
+          - combobox "Select interface language" [ref=f2e172]:
+            - option "English" [selected]
+            - option "한국어"
+            - option "简体中文"
+            - option "繁體中文"
+            - option "日本語"
+            - option "Español"
+        - list [ref=f2e173]:
+          - listitem [ref=f2e174]:
+            - button "A ARTEX" [ref=f2e175]:
+              - generic [ref=f2e176]: A
+              - generic [ref=f2e178]: ARTEX
+    - main [ref=f2e184]:
+      - generic [ref=f2e186]:
+        - generic [ref=f2e187]:
+          - button "Toggle sidebar" [ref=f2e188]
+          - button "Search ⌘ J" [ref=f2e190]:
+            - text: Search
+            - generic [ref=f2e191]:
+              - generic [ref=f2e192]: ⌘
+              - text: J
+          - generic [ref=f2e193]:
+            - heading "Command palette" [level=2] [ref=f2e194]
+            - paragraph [ref=f2e195]: Search for a command to run…
+        - generic [ref=f2e196]:
+          - generic [ref=f2e197]: Version ·dev
+          - button [ref=f2e198]
+          - 'button "Current theme: Light. Click to cycle themes" [ref=f2e199]'
+          - generic [ref=f2e200]: A
+      - generic [ref=f2e226]:
+        - generic [ref=f2e227]:
+          - generic [ref=f2e228]:
+            - heading "LLM" [level=1] [ref=f2e229]
+            - paragraph [ref=f2e230]: Format, model, and rate limits shared by all Agents. Click a card to edit; the star marks the active profile.
+          - generic [ref=f2e231]:
+            - button "Rotation settings" [ref=f2e232]
+            - button "New" [ref=f2e233]
+        - generic [ref=f2e234]:
+          - tablist [ref=f2e235]:
+            - tab "Model configuration" [selected] [ref=f2e236]
+            - tab "Retries and backoff" [ref=f2e237]
+          - tabpanel "Model configuration" [ref=f2e238]:
+            - button "DeepSeek V4.1 Flash openai Healthy deepseek-v4.1-flash-1017 …07ce 0/s ·0/min Active Delete profile" [ref=f2e240] [cursor=pointer]:
+              - generic [ref=f2e241]:
+                - generic [ref=f2e245]:
+                  - generic [ref=f2e246]:
+                    - generic [ref=f2e247]: DeepSeek V4.1 Flash
+                    - generic [ref=f2e248]: openai
+                    - generic [ref=f2e249]: Healthy
+                  - code [ref=f2e250]: deepseek-v4.1-flash-1017
+                - generic [ref=f2e251]:
+                  - generic [ref=f2e252]: …07ce
+                  - generic [ref=f2e253]: 0/s ·0/min
+                - generic [ref=f2e254]:
+                  - button "Active" [disabled]
+                  - button "Delete profile" [ref=f2e255]
+  - region "Notifications alt+T"
+  - alert [ref=f2e225]: LLM

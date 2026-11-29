@@ -1,0 +1,39 @@
+{
+    "status": "APPROVED",
+    "final_score": 80,
+    "best_loader": "output/loaders/loader_full_x64_3eb5ac7c.exe",
+    "history": [
+        {
+            "loader_path": "output/loaders/loader_full_x64_3eb5ac7c.exe",
+            "score": 80,
+            "static_results": {
+                "global_entropy": 6.069951000847356,
+                "sections": {
+                    ".text": 6.323969683478274,
+                    ".data": 6.111056135078618,
+                    ".rdata": 4.8635101514346175,
+                    ".pdata": 3.897767168879093,
+                    ".xdata": 4.023602018748415,
+                    ".bss": 0.0,
+                    ".idata": 4.105481317886257,
+                    ".CRT": 0.2592004782599745,
+                    ".tls": 0.0,
+                    ".reloc": 1.536609984376076
+                },
+                "entropy_flag_high": false,
+                "entropy_flag_critical": false,
+                "pe_issues": [
+                    {
+                        "type": "suspicious_import",
+                        "detail": "KERNEL32.dll!VirtualProtect"
+                    }
+                ],
+                "suspicious_strings": [],
+                "suspicious_string_count": 0,
+                "has_pe_issues": true
+            },
+            "status": "FAILED"
+        }
+    ],
+    "iterations": 1
+}

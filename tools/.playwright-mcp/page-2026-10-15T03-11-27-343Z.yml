@@ -1,0 +1,141 @@
+- generic:
+  - region "Notifications alt+T"
+  - generic: Change Cover Image
+  - generic:
+    - complementary:
+      - button [aria-hidden]
+      - generic [aria-hidden]:
+        - generic: Zotion
+        - button:
+          - generic: Search
+          - generic: Ctrl + K
+        - button:
+          - generic: Settings
+        - button:
+          - generic: New page
+      - generic:
+        - generic:
+          - generic:
+            - generic [aria-hidden]:
+              - button
+            - generic:
+              - generic:
+                - generic [aria-hidden]:
+                  - paragraph: Recently opened
+                  - generic:
+                    - button:
+                      - generic:
+                        - button
+                        - generic: Untitled
+                      - generic:
+                        - button
+                        - button
+                  - generic:
+                    - button:
+                      - generic:
+                        - button
+                        - generic: Untitled
+                      - generic:
+                        - button
+                        - button
+                  - generic:
+                    - button:
+                      - generic:
+                        - button
+                        - generic: 😄
+                        - generic: Untitled
+                      - generic:
+                        - button
+                        - button
+                  - generic:
+                    - button:
+                      - generic:
+                        - button
+                        - generic: Untitled
+                      - generic:
+                        - button
+                        - button
+                - generic:
+                  - paragraph [aria-hidden]: Notes
+                  - generic:
+                    - button [aria-hidden]:
+                      - button:
+                        - generic:
+                          - button
+                          - generic: Untitled
+                        - generic:
+                          - button
+                          - button
+                    - button [aria-hidden]:
+                      - button:
+                        - generic:
+                          - button
+                          - generic: Untitled
+                        - generic:
+                          - button
+                          - button
+                    - button [aria-hidden]:
+                      - button:
+                        - generic:
+                          - button
+                          - generic: Untitled
+                        - generic:
+                          - button
+                          - button
+                    - status
+            - generic [aria-hidden]:
+              - button
+        - button [aria-hidden]:
+          - generic: Add a page
+        - button [aria-hidden]:
+          - button:
+            - generic: Trash
+    - generic [aria-hidden]:
+      - navigation:
+        - generic:
+          - generic:
+            - button:
+              - generic: Untitled
+          - generic:
+            - button:
+              - generic: Publish
+            - button
+            - button [expanded]
+    - main [aria-hidden]:
+      - generic:
+        - heading [level=2]: Command Palette
+        - paragraph: Search for a command to run...
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - button: Add icon
+              - button: Add Cover
+            - textbox:
+              - /placeholder: Untitled
+              - text: Untitled
+          - generic:
+            - generic:
+              - textbox:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - paragraph
+                        - text: Enter text or type '/' for commands
+  - alert: Zotion
+  - menu "Page actions" [active] [ref=e391]:
+    - menuitem "Small text" [ref=e392] [cursor=pointer]:
+      - switch [ref=e394]
+    - menuitem "Full width" [ref=e395] [cursor=pointer]:
+      - switch [checked] [ref=e397]
+    - menuitem "Show table of contents" [ref=e398] [cursor=pointer]:
+      - switch [checked] [ref=e400]
+    - separator [ref=e401]
+    - menuitem "Settings" [ref=e402] [cursor=pointer]
+    - menuitem "Move to Trash" [ref=e403] [cursor=pointer]
+    - separator [ref=e404]
+    - generic [ref=e405]:
+      - paragraph [ref=e406]: "Word count: 0 words"
+      - paragraph [ref=e407]: Last edited on Oct 15, 2026, 10:10 AM
+      - paragraph [ref=e408]: Created on Oct 15, 2026

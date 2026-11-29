@@ -1,0 +1,145 @@
+- generic:
+  - region "Notifications alt+T"
+  - generic: Change Cover Image
+  - generic:
+    - complementary:
+      - button [aria-hidden]
+      - generic [aria-hidden]:
+        - generic: Zotion
+        - button:
+          - generic: Search
+          - generic: Ctrl + K
+        - button:
+          - generic: Settings
+        - button:
+          - generic: New page
+      - generic:
+        - generic:
+          - generic:
+            - generic [aria-hidden]:
+              - button
+            - generic:
+              - generic:
+                - generic [aria-hidden]:
+                  - paragraph: Recently opened
+                  - generic:
+                    - button:
+                      - generic:
+                        - button
+                        - generic: Untitled
+                      - generic:
+                        - button
+                        - button
+                  - generic:
+                    - button:
+                      - generic:
+                        - button
+                        - generic: Untitled
+                      - generic:
+                        - button
+                        - button
+                  - generic:
+                    - button:
+                      - generic:
+                        - button
+                        - generic: Untitled
+                      - generic:
+                        - button
+                        - button
+                  - generic:
+                    - button:
+                      - generic:
+                        - button
+                        - generic: 😄
+                        - generic: Untitled
+                      - generic:
+                        - button
+                        - button
+                - generic:
+                  - paragraph [aria-hidden]: Notes
+                  - generic:
+                    - button [aria-hidden]:
+                      - button:
+                        - generic:
+                          - button
+                          - generic: Untitled
+                        - generic:
+                          - button
+                          - button
+                    - button [aria-hidden]:
+                      - button:
+                        - generic:
+                          - button
+                          - generic: Untitled
+                        - generic:
+                          - button
+                          - button
+                    - button [aria-hidden]:
+                      - button:
+                        - generic:
+                          - button
+                          - generic: Untitled
+                        - generic:
+                          - button
+                          - button
+                    - button [aria-hidden]:
+                      - button:
+                        - generic:
+                          - button
+                          - generic: Untitled
+                        - generic:
+                          - button
+                          - button
+                    - status
+            - generic [aria-hidden]:
+              - button
+        - button [aria-hidden]:
+          - generic: Add a page
+        - button [aria-hidden]:
+          - button:
+            - generic: Trash
+    - generic [aria-hidden]:
+      - navigation:
+        - generic:
+          - generic:
+            - button:
+              - generic: Untitled
+          - generic:
+            - button:
+              - generic: Publish
+            - button
+            - button
+    - main [aria-hidden]:
+      - generic:
+        - heading [level=2]: Command Palette
+        - paragraph: Search for a command to run...
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - button: Add icon
+              - button: Add Cover
+            - textbox:
+              - /placeholder: Untitled
+              - text: Untitled
+          - generic:
+            - generic:
+              - textbox:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - paragraph
+  - alert: Untitled | Zotion
+  - dialog "Change Cover Image" [ref=e305]:
+    - heading "Cover Image" [level=2] [ref=e307]
+    - paragraph [ref=e308]: Upload a cover image or choose a color for your document.
+    - generic [ref=e309]:
+      - tablist [ref=e310]:
+        - tab "Upload" [active] [selected] [ref=e311] [cursor=pointer]
+        - tab "Colors" [ref=e312] [cursor=pointer]
+      - tabpanel "Upload" [ref=e313]:
+        - generic [ref=e315] [cursor=pointer]:
+          - button "file upload"
+          - generic [ref=e316]: Click or drag to upload
+    - button "Close" [ref=e321] [cursor=pointer]

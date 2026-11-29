@@ -1,0 +1,101 @@
+- generic [active] [ref=e1]:
+  - region "Notifications alt+T"
+  - generic [ref=e96]: Change Cover Image
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - button [aria-hidden] [ref=e267] [cursor=pointer]
+      - generic [aria-hidden] [ref=e8]:
+        - generic [ref=e9]: Zotion
+        - button [ref=e269] [cursor=pointer]:
+          - generic [ref=e13]: Search
+          - generic: Ctrl + K
+        - button [ref=e271] [cursor=pointer]:
+          - generic [ref=e19]: Settings
+        - button [ref=e273] [cursor=pointer]:
+          - generic [ref=e25]: New page
+      - generic [ref=e29]:
+        - generic [ref=e31]:
+          - generic [aria-hidden]:
+            - button
+          - generic [ref=e33]:
+            - generic [aria-hidden] [ref=e97]:
+              - paragraph [ref=e98]: Recently opened
+              - button [ref=e275] [cursor=pointer]:
+                - generic [ref=e106]:
+                  - button [ref=e276]
+                  - generic [ref=e277]: Untitled
+                - generic [ref=e114]:
+                  - button [ref=e278]
+                  - button [ref=e279]
+              - button [ref=e280] [cursor=pointer]:
+                - generic [ref=e124]:
+                  - button [ref=e281]
+                  - generic [ref=e282]: Untitled
+                - generic [ref=e132]:
+                  - button [ref=e283]
+                  - button [ref=e284]
+            - generic [ref=e46]:
+              - paragraph [aria-hidden] [ref=e47]: Notes
+              - generic [ref=e140]:
+                - button [aria-hidden] [ref=e285] [cursor=pointer]:
+                  - button [ref=e286]:
+                    - generic [ref=e143]:
+                      - button [ref=e287]
+                      - generic [ref=e288]: Untitled
+                    - generic [ref=e158]:
+                      - button [ref=e289]
+                      - button [ref=e290]
+                - button [aria-hidden] [ref=e291] [cursor=pointer]:
+                  - button [ref=e292]:
+                    - generic [ref=e168]:
+                      - button [ref=e293]
+                      - generic [ref=e294]: Untitled
+                    - generic [ref=e183]:
+                      - button [ref=e295]
+                      - button [ref=e296]
+                - status [ref=e191]
+          - generic [aria-hidden]:
+            - button
+        - button [aria-hidden] [ref=e297] [cursor=pointer]:
+          - generic [ref=e60]: Add a page
+        - button [aria-hidden] [ref=e299] [cursor=pointer]:
+          - button [ref=e300]:
+            - generic [ref=e65]: Trash
+    - navigation [ref=e193]:
+      - generic [ref=e194]:
+        - button [ref=e302] [cursor=pointer]:
+          - generic [ref=e245]: Untitled
+        - generic [ref=e246]:
+          - button [ref=e303] [cursor=pointer]:
+            - generic [ref=e248]: Publish
+          - button [ref=e304] [cursor=pointer]
+          - button [ref=e305] [cursor=pointer]
+    - main [aria-hidden] [ref=e71]:
+      - generic [ref=e203]:
+        - heading [level=2] [ref=e306]: Command Palette
+        - paragraph [ref=e205]: Search for a command to run...
+      - generic [ref=e253]:
+        - generic [ref=e254]:
+          - generic [ref=e255]:
+            - button [ref=e307] [cursor=pointer]: Add icon
+            - button [ref=e308] [cursor=pointer]: Add Cover
+          - textbox [ref=e309] [cursor=pointer]:
+            - /placeholder: Untitled
+            - text: Untitled
+        - textbox [ref=e261]:
+          - generic [ref=e313]:
+            - paragraph [ref=e314]
+            - text: Enter text or type '/' for commands
+  - alert [ref=e222]: Zotion
+  - dialog "Change Cover Image" [ref=e315]:
+    - heading "Cover Image" [level=2] [ref=e317]
+    - paragraph [ref=e318]: Upload a cover image or choose a color for your document.
+    - generic [ref=e319]:
+      - tablist [ref=e320]:
+        - tab "Upload" [selected] [ref=e321] [cursor=pointer]
+        - tab "Colors" [ref=e322] [cursor=pointer]
+      - tabpanel "Upload" [ref=e323]:
+        - generic [ref=e325] [cursor=pointer]:
+          - button "file upload"
+          - generic [ref=e326]: Click or drag to upload
+    - button "Close" [ref=e331] [cursor=pointer]

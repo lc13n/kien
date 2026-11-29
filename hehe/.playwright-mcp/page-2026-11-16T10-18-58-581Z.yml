@@ -1,0 +1,314 @@
+- generic:
+  - generic [aria-hidden]:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - list:
+              - listitem:
+                - link:
+                  - /url: /function/tasks/
+                  - generic: ScopeWeaver
+          - generic:
+            - generic:
+              - generic: Features
+              - generic:
+                - list:
+                  - listitem:
+                    - link:
+                      - /url: /dashboard/
+                      - generic: Dashboard
+                  - listitem:
+                    - link:
+                      - /url: /chat/
+                      - generic: Chat
+                  - listitem:
+                    - link:
+                      - /url: /function/tasks/
+                      - generic: Tasks
+                  - listitem:
+                    - link:
+                      - /url: /function/findings/
+                      - generic: Findings
+                  - listitem:
+                    - link:
+                      - /url: /function/traffic/
+                      - generic: Traffic
+                  - listitem:
+                    - link:
+                      - /url: /function/commands/
+                      - generic: Tool executions
+                  - listitem:
+                    - link:
+                      - /url: /function/llm-records/
+                      - generic: LLM recordings
+                  - listitem:
+                    - link:
+                      - /url: /function/assets/
+                      - generic: Assets
+                  - listitem:
+                    - link:
+                      - /url: /function/sync/
+                      - generic: Asset sync
+                  - listitem:
+                    - link:
+                      - /url: /function/workspace/
+                      - generic: Workspace
+            - generic:
+              - generic: System
+              - generic:
+                - list:
+                  - listitem:
+                    - link:
+                      - /url: /system/llm/
+                      - generic: LLM
+                  - listitem:
+                    - link:
+                      - /url: /system/agents/
+                      - generic: Agent
+                  - listitem:
+                    - link:
+                      - /url: /system/mcp/
+                      - generic: MCP
+                  - listitem:
+                    - link:
+                      - /url: /system/skills/
+                      - generic: Skill
+                  - listitem:
+                    - link:
+                      - /url: /system/tools/
+                      - generic: Tool
+                  - listitem:
+                    - link:
+                      - /url: /system/notify/
+                      - generic: Notifications
+                  - listitem:
+                    - link:
+                      - /url: /system/intercept/
+                      - generic: Interception rules
+                  - listitem:
+                    - link:
+                      - /url: /system/intercept/assets/
+                      - generic: Asset blocking
+                  - listitem:
+                    - link:
+                      - /url: /system/intercept/approvals/
+                      - generic: Approval records
+                  - listitem:
+                    - link:
+                      - /url: /system/logs/
+                      - generic: Logs
+                  - listitem:
+                    - link:
+                      - /url: /system/settings/
+                      - generic: System settings
+          - generic:
+            - generic:
+              - generic:
+                - generic: Language
+                - combobox
+            - list:
+              - listitem:
+                - button:
+                  - generic: A
+                  - generic: ARTEX
+    - main:
+      - generic:
+        - generic:
+          - generic:
+            - button:
+              - generic: Toggle sidebar
+            - button:
+              - text: Search
+              - generic:
+                - generic: ⌘
+                - text: J
+            - generic:
+              - heading [level=2]: Command palette
+              - paragraph: Search for a command to run…
+          - generic:
+            - generic: Version ·dev
+            - button
+            - button
+            - generic: A
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - heading [level=1]: LLM
+              - paragraph: Format, model, and rate limits shared by all Agents. Click a card to edit; the star marks the active profile.
+            - generic:
+              - button: Rotation settings
+              - button: New
+          - generic:
+            - tablist:
+              - tab [selected]: Model configuration
+              - tab: Retries and backoff
+            - tabpanel:
+              - generic:
+                - button:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic: DeepSeek V4.1 Flash
+                          - generic: openai
+                          - generic: Healthy
+                        - code: deepseek-v4.1-flash-1017
+                    - generic:
+                      - generic: …07ce
+                      - generic: 0/s ·0/min
+                    - generic:
+                      - button [disabled]: Active
+                      - button
+  - region "Notifications alt+T"
+  - alert: LLM
+  - 'dialog "Edit: DeepSeek V4.1 Flash Active" [ref=f2e257]':
+    - generic [ref=f2e258]:
+      - 'heading "Edit: DeepSeek V4.1 Flash Active" [level=2] [ref=f2e259]':
+        - text: "Edit: DeepSeek V4.1 Flash"
+        - generic [ref=f2e260]: Active
+      - paragraph [ref=f2e261]: Save after editing. Saving the active profile applies changes to all Agents immediately.
+    - generic [ref=f2e262]:
+      - generic [ref=f2e263]:
+        - generic [ref=f2e264]:
+          - generic [ref=f2e265]: Name
+          - textbox "Name" [active] [ref=f2e266]:
+            - /placeholder: "For example: OpenAI production"
+            - text: DeepSeek V4.1 Flash
+        - generic [ref=f2e267]:
+          - generic [ref=f2e268]: Format
+          - combobox "Format" [ref=f2e269]:
+            - generic: OpenAI (Chat Completions)
+      - generic [ref=f2e270]:
+        - generic [ref=f2e271]: Model
+        - generic [ref=f2e272]:
+          - textbox "Model" [ref=f2e273]:
+            - /placeholder: claude-opus-4-8
+            - text: deepseek-v4.1-flash-1017
+          - button "Load available models from API" [ref=f2e274]
+      - generic [ref=f2e275]:
+        - generic [ref=f2e276]: Base URL (optional)
+        - textbox "Base URL (optional)" [ref=f2e277]:
+          - /placeholder: https://api.openai.com/v1
+          - text: https://chat.aikeygiare.store/api/proxy/text-chat/v1
+      - generic [ref=f2e278]:
+        - generic [ref=f2e279]: Proxy (optional)
+        - textbox "Proxy (optional)" [ref=f2e280]:
+          - /placeholder: socks5://user:pass@127.0.0.1:1080 · http://127.0.0.1:8080
+        - paragraph [ref=f2e281]: Only outbound LLM requests use this proxy. Supports HTTP/HTTPS/SOCKS5 and credentials (e.g. socks5://user:pass@host:port; URL-encode special password characters). Blank means direct connection.
+      - generic [ref=f2e282]:
+        - generic [ref=f2e283]: Custom session header (optional)
+        - textbox "Custom session header (optional)" [ref=f2e284]:
+          - /placeholder: For example, x-session-id (blank = do not send)
+        - paragraph [ref=f2e285]: When a header name is set, every request includes this HTTP header with the value automatically set tothe current session ID(chat sessions such as conv-12, Workers such as exp3-worker-i87). For gateways using session headers for prompt caching or sticky routing. Stable across turns within a session and distinct across sessions. Blank disables it.
+      - generic [ref=f2e286]:
+        - generic [ref=f2e287]: API key
+        - textbox "API key" [ref=f2e288]:
+          - /placeholder: Set (…07ce); leave blank to keep unchanged
+      - generic [ref=f2e289]:
+        - generic [ref=f2e290]:
+          - generic [ref=f2e291]: Per-second rate limit
+          - spinbutton "Per-second rate limit" [ref=f2e292]: "0"
+        - generic [ref=f2e293]:
+          - generic [ref=f2e294]: Per-minute rate limit
+          - spinbutton "Per-minute rate limit" [ref=f2e295]: "0"
+        - generic [ref=f2e296]:
+          - generic [ref=f2e297]: Context window (K)
+          - spinbutton "Context window (K)" [ref=f2e298]: "0"
+      - paragraph [ref=f2e299]: "Rate limit 0 = unlimited, shared by all Agents. Context window is in K (thousand tokens): 0 defaults to 200K; maximum 1000 (1M). Setting it too high prevents compression from triggering."
+      - generic [ref=f2e301]:
+        - generic [ref=f2e302]: Max concurrent requests
+        - spinbutton "Max concurrent requests" [ref=f2e303]: "0"
+      - paragraph [ref=f2e304]: "Caps this profile's in-flight requests. 0 means: Anthropic and OpenAI formats inherit the global setting in System settings; native Ollama always uses 1 per endpoint and ignores the global setting. Raise it only when the Ollama server sets OLLAMA_NUM_PARALLEL above 1 and has memory for that many contexts."
+      - generic [ref=f2e305]:
+        - generic [ref=f2e306]:
+          - generic [ref=f2e307]:
+            - generic [ref=f2e308]: Rotation priority
+            - paragraph [ref=f2e309]: Higher numbers are selected first. The active profile is always first regardless of this value. Equal-priority profiles take turns leading to share quota usage.
+          - spinbutton "Rotation priority" [ref=f2e310]: "0"
+        - generic [ref=f2e311]:
+          - generic [ref=f2e312]:
+            - generic [ref=f2e313]: Excluded from rotation
+            - paragraph [ref=f2e314]: When enabled, this profile is excluded from failover but can still be explicitly selected by Agents or tasks. Useful for expensive profiles reserved for a particular Agent.
+          - switch "Excluded from rotation" [ref=f2e315]
+        - generic [ref=f2e316]:
+          - generic [ref=f2e317]:
+            - generic [ref=f2e318]: Streaming output
+            - paragraph [ref=f2e319]: "Enabled by default: SSE streaming provides live progress and token counts. Disabled: stream:false returns the full response at once, avoiding faulty gateway SSE implementations such as empty frames or lost reasoning fields, but without live progress."
+          - switch "Streaming output" [checked] [ref=f2e320]
+      - generic [ref=f2e321]:
+        - generic [ref=f2e322]:
+          - generic [ref=f2e323]:
+            - generic [ref=f2e324]: Output limit · Max tokens
+            - paragraph [ref=f2e325]: "Maximum tokens generated per reply, sent with each request. 0 (default) lets ScopeWeaver choose: agent turns send 32768, direct Anthropic one-shot calls use 8192, and native Ollama applies its own default. This differs from the context window, which is total model capacity used locally to calculate compression thresholds. Too small a limit can cut off reasoning before any answer is produced."
+          - spinbutton "Output limit · Max tokens" [ref=f2e326]: "8192"
+        - generic [ref=f2e327]:
+          - generic [ref=f2e328]:
+            - generic [ref=f2e329]: Limit field name
+            - paragraph [ref=f2e330]: Which output-limit key to send. max_tokens is the default and is recognized by most compatible gateways. Official OpenAI reasoning models (o series / GPT-5) require max_completion_tokens and reject max_tokens with unsupported_parameter.
+          - combobox [ref=f2e331]:
+            - generic: max_tokens (default)
+      - generic [ref=f2e332]:
+        - generic [ref=f2e333]:
+          - generic [ref=f2e334]:
+            - generic [ref=f2e335]: Thinking toggle · thinking.type
+            - paragraph [ref=f2e336]: Controls whether the thinking field is sent. Omit sends no field for models that do not support it, such as MiniMax; Off sends disabled; On sends enabled; Adaptive sends adaptive, where the model decides how much to think, as Claude 5.5 models do. Independent of the effort setting below.
+          - combobox [ref=f2e337]:
+            - generic: Do not send (default)
+        - generic [ref=f2e338]:
+          - generic [ref=f2e339]:
+            - generic [ref=f2e340]: Reasoning effort · reasoning_effort
+            - paragraph [ref=f2e341]: Independent effort level (OpenAI reasoning_effort / Anthropic output_config.effort). Some APIs enable reasoning using effort alone without a thinking field, so effort can be set separately.
+          - combobox [ref=f2e342]:
+            - generic: Do not send (default)
+      - generic [ref=f2e343]:
+        - generic [ref=f2e344]:
+          - generic [ref=f2e345]: Retry overrides
+          - paragraph [ref=f2e346]: Overrides global Retry and backoff defaults for this profile only. Blank fields follow global settings; -1 disables that retry layer. An interval replaces exponential backoff with a fixed delay. Circuit breakers and intent reruns are process-wide and can only be changed globally.
+        - generic [ref=f2e348]:
+          - generic [ref=f2e349]:
+            - generic [ref=f2e350]:
+              - generic [ref=f2e351]: Connection retries
+              - generic [ref=f2e352]: SDK · Before HTTP 200
+            - paragraph [ref=f2e353]: "Trigger：Connection failures or no HTTP 200 yet: connection reset, read/write timeout, DNS failures, other network errors, and HTTP 408, 429, 500, 502, 503, 504."
+          - generic [ref=f2e354]:
+            - generic [ref=f2e355]:
+              - generic [ref=f2e356]: Retry count
+              - spinbutton "Retry count" [ref=f2e357]
+            - generic [ref=f2e358]:
+              - generic [ref=f2e359]: Interval (ms)
+              - spinbutton "Interval (ms)" [ref=f2e360]
+              - generic [ref=f2e361]: Exponential 0.5s → 1s → 2s (max 8s)
+        - generic [ref=f2e363]:
+          - generic [ref=f2e364]:
+            - generic [ref=f2e365]:
+              - generic [ref=f2e366]: Empty-response retries
+              - generic [ref=f2e367]: SDK · OpenAI format only
+            - paragraph [ref=f2e368]: Trigger：HTTP 200 with normal stop finish_reason but no content blocks at all. Empty gateway frames, missing reasoning fields, and sampling glitches can cause this.
+          - generic [ref=f2e369]:
+            - generic [ref=f2e370]:
+              - generic [ref=f2e371]: Retry count
+              - spinbutton "Retry count" [ref=f2e372]
+            - generic [ref=f2e373]:
+              - generic [ref=f2e374]: Interval (ms)
+              - spinbutton "Interval (ms)" [ref=f2e375]
+              - generic [ref=f2e376]: Exponential 0.5s → 1s → 2s (max 8s)
+        - generic [ref=f2e378]:
+          - generic [ref=f2e379]:
+            - generic [ref=f2e380]:
+              - generic [ref=f2e381]: Same-provider safe-window retries
+              - generic [ref=f2e382]: Application · Before output delivery
+            - paragraph [ref=f2e383]: Trigger：Failures after the stream is established (HTTP 200), such as disconnects, provider overload, or in-stream 429/5xx errors, before any token is delivered to the caller.
+          - generic [ref=f2e384]:
+            - generic [ref=f2e385]:
+              - generic [ref=f2e386]: Retry count
+              - spinbutton "Retry count" [ref=f2e387]
+            - generic [ref=f2e388]:
+              - generic [ref=f2e389]: Interval (ms)
+              - spinbutton "Interval (ms)" [ref=f2e390]
+              - generic [ref=f2e391]: Exponential 0.5s → 1s (max 4s)
+    - generic [ref=f2e392]:
+      - button "Test connection" [ref=f2e393]
+      - button "Save" [ref=f2e394]
+    - button "Close" [ref=f2e395]
